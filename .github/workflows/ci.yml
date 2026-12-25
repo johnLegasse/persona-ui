@@ -7,7 +7,7 @@ on:
 
 jobs:
   jvm-android-checks:
-    name: Desktop, Android Host, Goldens, Detekt & Stability
+    name: Detekt, Unit Tests, Android APK & Stability (Linux)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,14 +22,14 @@ jobs:
       - name: Run Detekt
         run: ./gradlew :detektCheck --stacktrace
 
-      - name: Run Desktop & Android Host Tests + 23 Visual Goldens
-        run: >
-          ./gradlew
-          :core:desktopTest :core:testAndroidHostTest
-          :components:desktopTest :components:testAndroidHostTest
-          :charts:desktopTest :charts:testAndroidHostTest
-          :gallery:desktopTest
-          --stacktrace
+      - name: Run Desktop & Android Host Unit Tests
+        run: |
+          ./gradlew \
+            :core:desktopTest :core:testAndroidHostTest \
+            :components:desktopTest :components:testAndroidHostTest \
+            :charts:desktopTest :charts:testAndroidHostTest \
+            --stacktrace
+          ./gradlew :gallery:desktopTest --tests "*PersonaGalleryAppStateTest*" --stacktrace
 
       - name: Build Gallery Android APK
         run: ./gradlew :gallery-android:assembleDebug --stacktrace
@@ -45,17 +45,10 @@ jobs:
           :charts:publishToMavenLocal
           --stacktrace
 
-      - name: Upload Visual Diffs on Failure
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: persona-visual-diffs
-          path: gallery/build/reports/persona-visual-diffs/
-          if-no-files-found: ignore
-
-  ios-simulator-tests:
-    name: iOS Simulator KMP Tests
-    runs-on: macos-15
+  macos-goldens-ios:
+    name: Visual Regression Goldens & iOS Simulator (macOS)
+    runs-on: macos-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
 
@@ -66,7 +59,18 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Run iOS Simulator Tests
+      - name: Run 23 Headless Skia Visual Regression Goldens
+        run: ./gradlew :gallery:desktopTest --stacktrace
+
+      - name: Upload Visual Diffs on Failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: persona-visual-diffs
+          path: gallery/build/reports/persona-visual-diffs/
+          if-no-files-found: ignore
+
+      - name: Run iOS Simulator KMP Tests
         run: >
           ./gradlew
           :core:iosSimulatorArm64Test
