@@ -12,6 +12,7 @@ plugins {
     alias(libs.plugins.android.kmp.library) apply false
     alias(libs.plugins.compose.multiplatform) apply false
     alias(libs.plugins.kotlin.compose.compiler) apply false
+    alias(libs.plugins.kotlin.jvm) apply false
     alias(libs.plugins.kotlin.multiplatform) apply false
     alias(libs.plugins.detekt)
 }
@@ -106,7 +107,7 @@ subprojects {
         composeStabilityReports.configure {
             dependsOn(
                 subproject.tasks.matching { task ->
-                    task.name in setOf("compileAndroidMain", "compileDebugKotlin")
+                    task.name in setOf("compileAndroidMain", "compileDebugKotlin", "compileKotlin")
                 },
             )
         }

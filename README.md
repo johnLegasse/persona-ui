@@ -18,6 +18,7 @@ A standalone, Foundation-first **Compose Multiplatform** UI design system (**And
 | `:charts` | `be.kichi:persona-ui-charts:0.1.0` | Dedicated Persona progress gauges, neon `PersonaTelemetryGauge` / `PersonaDualTelemetryStrip`, sparklines, interactive scrubbed line chart + notched tooltip, comic-outlined pie chart + legend, grouped vertical & ranked horizontal `PersonaBarChart` |
 | `:gallery` *(internal)* | — | Shared KMP interactive `PersonaGalleryApp` (**Catalog** with live search, **Demos**, **P5R Lab**, **Theme Lab**) + 23 headless Skia visual regression tests |
 | `:gallery-android` *(internal)* | — | Standalone runnable Android launcher APK (`be.kichi.personaui.gallery`) for exploring every component, live multi-palette animation, screen wipes, and haptics on device/emulator |
+| `:gallery-desktop` *(internal)* | — | Standalone Compose Desktop JVM launcher (`./gradlew :gallery-desktop:run`) for exploring the gallery on macOS, Linux, or Windows with live BottomBar ↔ NavigationRail resizing |
 
 ## Installation (GitHub Packages)
 
@@ -80,7 +81,17 @@ fun MyPersonaScreen() {
 }
 ```
 
-## Running the Interactive Android Gallery
+## Running the Interactive Gallery
+
+### Desktop (macOS / Linux / Windows — no Android SDK required)
+
+```bash
+./gradlew :gallery-desktop:run
+```
+
+Resize the window across `720dp` width to preview adaptive `PersonaBottomBar` ↔ `PersonaNavigationRail` switching live, and press `Esc` to navigate back.
+
+### Android
 
 ```bash
 ./gradlew :gallery-android:installDebug

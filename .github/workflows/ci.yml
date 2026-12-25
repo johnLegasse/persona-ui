@@ -31,8 +31,8 @@ jobs:
             --stacktrace
           ./gradlew :gallery:desktopTest --tests "*PersonaGalleryAppStateTest*" --stacktrace
 
-      - name: Build Gallery Android APK
-        run: ./gradlew :gallery-android:assembleDebug --stacktrace
+      - name: Build Gallery Android APK & Desktop Launcher
+        run: ./gradlew :gallery-android:assembleDebug :gallery-desktop:compileKotlin --stacktrace
 
       - name: Verify 100% Compose Skippability
         run: ./scripts/analyze-compose-stability.sh

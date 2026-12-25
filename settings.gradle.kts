@@ -34,4 +34,5 @@ include(
     ":charts",
     ":gallery",
     ":gallery-android",
+    ":gallery-desktop",
 )
