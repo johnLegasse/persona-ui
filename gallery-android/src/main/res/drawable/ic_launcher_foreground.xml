@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Hard offset ink shadow -->
+    <path
+        android:fillColor="#0D0D0D"
+        android:pathData="M32,42 L84,32 L78,76 L28,82 Z" />
+    <!-- Tilted stark paper ribbon -->
+    <path
+        android:fillColor="#FAFAFA"
+        android:pathData="M28,38 L80,28 L74,72 L24,78 Z" />
+    <!-- Bold ink frame -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M28,38 L80,28 L74,72 L24,78 Z"
+        android:strokeColor="#0D0D0D"
+        android:strokeWidth="3.5" />
+    <!-- Signature 4-point crimson starburst -->
+    <path
+        android:fillColor="#E60012"
+        android:pathData="M53,36 L58,48 L70,53 L58,58 L53,70 L48,58 L36,53 L48,48 Z"
+        android:strokeColor="#0D0D0D"
+        android:strokeWidth="2.4" />
+</vector>

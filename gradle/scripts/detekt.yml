@@ -1,0 +1,137 @@
+empty-blocks:
+  EmptyFunctionBlock:
+    ignoreOverridden: true
+  EmptyKotlinFile:
+    active: false
+
+ktlint:
+  MaximumLineLength:
+    active: false
+  PackageName:
+    active: false
+  Indentation:
+    active: false
+  Filename:
+    active: false
+  ArgumentListWrapping:
+    active: false
+  BinaryExpressionWrapping:
+    active: false
+  FunctionSignature:
+    active: false
+  ClassSignature:
+    active: false
+  TrailingCommaOnCallSite:
+    active: false
+  TrailingCommaOnDeclarationSite:
+    active: false
+  NoEmptyFile:
+    active: false
+  NoSemicolons:
+    active: true
+  PropertyName:
+    active: false
+
+style:
+  MaxLineLength:
+    maxLineLength: 200
+    excludes: [ '**/test/**', '**/androidTest/**', '**Test.kt', '**Spec.kt', '**Spek.kt', '**.kts' ]
+  MagicNumber:
+    active: false
+  UnusedPrivateFunction:
+    ignoreAnnotated: [ 'Preview', 'PersonaPreview', 'PersonaDevicePreviews' ]
+  UnusedParameter:
+    allowedNames: '^(color|_.*)$'
+  ReturnCount:
+    max: 6
+    excludeLabeled: true
+    excludeReturnFromLambda: true
+    excludeGuardClauses: true
+  ThrowsCount:
+    max: 5
+  LoopWithTooManyJumpStatements:
+    maxJumpCount: 4
+  DestructuringDeclarationWithTooManyEntries:
+    maxDestructuringEntries: 5
+
+complexity:
+  LongMethod:
+    allowedLines: 350
+    excludes: [ '**/test/**', '**/androidTest/**', '**/*.Test.kt', '**/*.Spec.kt', '**/*.Spek.kt' ]
+  CyclomaticComplexMethod:
+    allowedComplexity: 60
+    ignoreSimpleWhenEntries: true
+  ComplexCondition:
+    allowedConditions: 30
+  TooManyFunctions:
+    allowedFunctionsPerClass: 30
+    allowedFunctionsPerFile: 35
+    allowedFunctionsPerInterface: 20
+    ignoreDeprecated: true
+    ignorePrivate: true
+    ignoreOverridden: true
+    ignoreAnnotatedFunctions: [ 'Composable', 'Test' ]
+  LargeClass:
+    excludes: [ '**/test/**', '**/androidTest/**', '**Test.kt', '**Spec.kt', '**Spek.kt' ]
+
+exceptions:
+  TooGenericExceptionThrown:
+    excludes: [ '**/test/**', '**/androidTest/**', '**/commonTest/**', '**/jvmTest/**', '**/jsTest/**', '**/iosTest/**' ]
+  TooGenericExceptionCaught:
+    allowedExceptionNameRegex: '^(e|ex|exception)$'
+
+naming:
+  FunctionNaming:
+    active: true
+    ignoreAnnotated: [ 'Composable', 'Test' ]
+    functionPattern: '^([a-z][a-zA-Z0-9]*|`.*`)$'
+  PackageNaming:
+    active: false
+  MatchingDeclarationName:
+    active: false
+  TopLevelPropertyNaming:
+    active: false
+  VariableNaming:
+    active: false
+
+# io.nlopez.compose.rules (uppercase Compose)
+Compose:
+  ComposableParamOrder:
+    active: false
+  CompositionLocalAllowlist:
+    active: true
+    allowedCompositionLocals: LocalPersonaColors,LocalPersonaTypography,LocalPersonaShapes,LocalPersonaSpacing,LocalPersonaBorders,LocalPersonaMotion,LocalPersonaReducedMotion,LocalPersonaContentColor,LocalPersonaTextStyle,LocalPersonaFeedback
+  MultipleEmitters:
+    active: false
+  PreviewAnnotationNaming:
+    active: false
+  ModifierNaming:
+    active: false
+  ParameterNaming:
+    active: false
+  LambdaParameterInRestartableEffect:
+    active: false
+
+# ru.kode:detekt-rules-compose-detekt2 (lowercase compose)
+compose:
+  ComposableParametersOrdering:
+    active: false
+  ReusedModifierInstance:
+    active: true
+  UnnecessaryEventHandlerParameter:
+    active: true
+  ComposableEventParameterNaming:
+    active: false
+  ModifierHeightWithText:
+    active: false
+  MissingModifierDefaultValue:
+    active: true
+  PublicComposablePreview:
+    active: true
+  TopLevelComposableFunctions:
+    active: false
+  ComposableFunctionName:
+    active: true
+  ConditionCouldBeLifted:
+    active: true
+    ignoreCallsWithArgumentNames: [ 'modifier', 'contentAlignment' ]

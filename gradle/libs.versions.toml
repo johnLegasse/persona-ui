@@ -1,0 +1,62 @@
+[versions]
+# Toolchain & Android SDK
+javaVersion = "17"
+minSdk = "29"
+targetSdk = "37"
+compileSdk = "37.2"
+
+# Plugins
+agp = "9.5.3"
+kotlin = "2.4.21"
+composeMultiplatform = "1.13.0"
+detekt = "2.0.0-alpha.8"
+
+# Libraries
+activityCompose = "1.13.1"
+composeBom = "2026.12.00"
+collections = "0.5.2"
+kotestBom = "6.3.0"
+
+# Detekt Compose Rules
+kodeComposeRules = "2.2.0"
+composeRules = "0.7.0"
+
+[libraries]
+# AndroidX (Gallery Android App)
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
+androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
+androidx-compose-foundation = { group = "androidx.compose.foundation", name = "foundation" }
+androidx-compose-ui = { group = "androidx.compose.ui", name = "ui" }
+androidx-compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
+
+# Compose Multiplatform (Foundation-only — zero Material 3)
+compose-multiplatform-components-resources = { module = "org.jetbrains.compose.components:components-resources", version.ref = "composeMultiplatform" }
+compose-multiplatform-foundation = { module = "org.jetbrains.compose.foundation:foundation", version.ref = "composeMultiplatform" }
+compose-multiplatform-runtime = { module = "org.jetbrains.compose.runtime:runtime", version.ref = "composeMultiplatform" }
+compose-multiplatform-ui = { module = "org.jetbrains.compose.ui:ui", version.ref = "composeMultiplatform" }
+compose-multiplatform-ui-tooling = { module = "org.jetbrains.compose.ui:ui-tooling", version.ref = "composeMultiplatform" }
+compose-multiplatform-ui-tooling-preview = { module = "org.jetbrains.compose.ui:ui-tooling-preview", version.ref = "composeMultiplatform" }
+
+# JetBrains / Kotlin
+kotlin-test = { group = "org.jetbrains.kotlin", name = "kotlin-test", version.ref = "kotlin" }
+kotlinx-collections = { module = "org.jetbrains.kotlinx:kotlinx-collections-immutable", version.ref = "collections" }
+
+# Kotest
+kotest-bom = { module = "io.kotest:kotest-bom", version.ref = "kotestBom" }
+kotest-assertions-core = { group = "io.kotest", name = "kotest-assertions-core" }
+kotest-framework-engine = { group = "io.kotest", name = "kotest-framework-engine" }
+kotest-property = { group = "io.kotest", name = "kotest-property" }
+kotest-runner-junit5 = { module = "io.kotest:kotest-runner-junit5" }
+
+# Detekt Plugins
+detekt-ktlint-wrapper = { group = "dev.detekt", name = "detekt-rules-ktlint-wrapper", version.ref = "detekt" }
+detekt-kode-compose-rules = { group = "ru.kode", name = "detekt-rules-compose-detekt2", version.ref = "kodeComposeRules" }
+detekt-nlopez-compose-rules = { group = "io.nlopez.compose.rules", name = "detekt", version.ref = "composeRules" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-kmp-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "agp" }
+compose-multiplatform = { id = "org.jetbrains.compose", version.ref = "composeMultiplatform" }
+detekt = { id = "dev.detekt", version.ref = "detekt" }
+kotlin-compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlin-multiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }

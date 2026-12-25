@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  jvm-android-checks:
+    name: Desktop, Android Host, Goldens, Detekt & Stability
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Run Detekt
+        run: ./gradlew :detektCheck --stacktrace
+
+      - name: Run Desktop & Android Host Tests + 23 Visual Goldens
+        run: >
+          ./gradlew
+          :core:desktopTest :core:testAndroidHostTest
+          :components:desktopTest :components:testAndroidHostTest
+          :charts:desktopTest :charts:testAndroidHostTest
+          :gallery:desktopTest
+          --stacktrace
+
+      - name: Build Gallery Android APK
+        run: ./gradlew :gallery-android:assembleDebug --stacktrace
+
+      - name: Verify 100% Compose Skippability
+        run: ./scripts/analyze-compose-stability.sh
+
+      - name: Verify Maven Local Publications
+        run: >
+          ./gradlew
+          :core:publishToMavenLocal
+          :components:publishToMavenLocal
+          :charts:publishToMavenLocal
+          --stacktrace
+
+      - name: Upload Visual Diffs on Failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: persona-visual-diffs
+          path: gallery/build/reports/persona-visual-diffs/
+          if-no-files-found: ignore
+
+  ios-simulator-tests:
+    name: iOS Simulator KMP Tests
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Run iOS Simulator Tests
+        run: >
+          ./gradlew
+          :core:iosSimulatorArm64Test
+          :components:iosSimulatorArm64Test
+          :charts:iosSimulatorArm64Test
+          --stacktrace
