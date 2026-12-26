@@ -18,7 +18,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "be.kichi.personaui.gallery"
+        applicationId = "com.example.personaui.gallery"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
         versionCode = 1

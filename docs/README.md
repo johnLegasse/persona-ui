@@ -76,5 +76,5 @@ flowchart TD
 - **`:components`** — Screen chrome, navigation, tabs, step indicator, accordions, tooltips, slanted layouts, cards, data tables, interactive controls, FABs, search bar, dropdowns, number stepper, pure-KMP calendar date picker, PIN keypad, P5R command menu & badges, theatrical cut-ins & screen wipes, dialogs, bottom sheets, snackbars, and async states (transitively exposes `:core` via `api`).
 - **`:charts`** — Persona-styled data visualizations (`PersonaProgressBar`, `PersonaTelemetryGauge` / `PersonaDualTelemetryStrip`, `PersonaSparkline`, `PersonaLineChart`, `PersonaPieChart`, `PersonaBarChart`, legends, notched tooltips).
 - **`:gallery`** — Shared KMP interactive `PersonaGalleryApp`, reference screens, 24 automated headless Skia visual regression goldens, and the reproducible `docs/media/` PNG & animated GIF generator.
-- **`:gallery-android`** — Standalone runnable Android launcher APK (`be.kichi.personaui.gallery`).
+- **`:gallery-android`** — Standalone runnable Android launcher APK (`com.example.personaui.gallery`).
 - **`:gallery-desktop`** — Standalone runnable Compose Desktop JVM gallery (`./gradlew :gallery-desktop:run`).

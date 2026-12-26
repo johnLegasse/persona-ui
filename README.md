@@ -144,7 +144,7 @@ Resize the window across `720.dp` to watch `PersonaBottomBar` ↔ `PersonaNaviga
 
 ```bash
 ./gradlew :gallery-android:installDebug
-adb shell am start -n be.kichi.personaui.gallery/be.kichi.personaui.gallery.android.PersonaGalleryActivity
+adb shell am start -n com.example.personaui.gallery/be.kichi.personaui.gallery.android.PersonaGalleryActivity
 ```
 
 ---
@@ -193,7 +193,7 @@ If you want to experiment with the modules in another Gradle project locally, in
 | `:components` | Screen chrome, adaptive `PersonaBottomBar` / `PersonaNavigationRail`, `PersonaTabRow` / `PersonaScrollableTabRow`, `PersonaStepIndicator`, `PersonaAccordion`, `PersonaTooltipBox`, slanted cards/lists/decks, `PersonaDataTable`, `PersonaCommandMenu`, stamps/starbursts/keycaps/modifier chips, `PersonaSteppedStatCard`, buttons, FABs, `PersonaSearchBar`, `PersonaDropdownField`, `PersonaNumberStepper`, pure-KMP `PersonaCalendarDatePicker`, `PersonaPinField` & `PersonaNumericKeypad`, dialogue callouts, `PersonaTransitionHost`, `PersonaImpactCallout`, `PersonaCutInBanner`, dialogs, bottom sheets, snackbars, inline banners, loaders |
 | `:charts` | Custom-drawn `PersonaProgressBar`, neon `PersonaTelemetryGauge` / `PersonaDualTelemetryStrip`, angular `PersonaSparkline`, interactive scrubbed `PersonaLineChart` + notched tooltip, comic-outlined `PersonaPieChart` + legend, and grouped vertical / ranked horizontal `PersonaBarChart` |
 | `:gallery` | Shared KMP interactive `PersonaGalleryApp` (**Catalog**, **Demos**, **P5R Lab**, **Theme Lab**), 24 headless Skia visual regression tests, and on-demand README media/GIF generator |
-| `:gallery-android` | Standalone Android launcher APK (`be.kichi.personaui.gallery`) |
+| `:gallery-android` | Standalone Android launcher APK (`com.example.personaui.gallery`) |
 | `:gallery-desktop` | Standalone Compose Desktop JVM launcher (`./gradlew :gallery-desktop:run`) |
 
 ---
