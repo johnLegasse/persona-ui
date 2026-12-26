@@ -1,16 +1,14 @@
 package be.kichi.personaui.gallery
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -108,13 +106,12 @@ public fun PersonaAppPatternsShowcase(
                 )
             },
         ) { innerPadding ->
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
-                    .padding(innerPadding)
-                    .padding(horizontal = spacing.lg, vertical = spacing.sm),
-                verticalArrangement = Arrangement.spacedBy(spacing.md),
+            CenteredGalleryScrollColumn(
+                innerPadding = innerPadding,
+                maxWidth = 680.dp,
+                horizontalPadding = spacing.lg,
+                verticalPadding = spacing.sm,
+                verticalSpacing = spacing.md,
             ) {
                 PersonaSectionRibbon(
                     title = "Inline Banners",
@@ -277,28 +274,40 @@ public fun PersonaAppPatternsShowcase(
                     style = PersonaSectionRibbonStyle.PaperOnDark,
                 )
 
-                PersonaPinField(
-                    title = if (isPinError) "Invalid PIN (0000)" else "Enter 4-Digit Passcode",
-                    value = pinValue,
-                    isVisible = isPinVisible,
-                    isActive = true,
-                    isError = isPinError,
-                    onToggleVisibility = { isPinVisible = !isPinVisible },
-                )
+                Box(
+                    modifier = Modifier.fillMaxWidth(),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Column(
+                        modifier = Modifier
+                            .widthIn(max = 420.dp)
+                            .fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(spacing.md),
+                    ) {
+                        PersonaPinField(
+                            title = if (isPinError) "Invalid PIN (0000)" else "Enter 4-Digit Passcode",
+                            value = pinValue,
+                            isVisible = isPinVisible,
+                            isActive = true,
+                            isError = isPinError,
+                            onToggleVisibility = { isPinVisible = !isPinVisible },
+                        )
 
-                PersonaNumericKeypad(
-                    onKeyClick = { digit ->
-                        if (pinValue.length < 4) {
-                            pinValue += digit
-                        }
-                    },
-                    onBackspaceClick = {
-                        if (pinValue.isNotEmpty()) {
-                            pinValue = pinValue.dropLast(1)
-                        }
-                    },
-                    onClearClick = { pinValue = "" },
-                )
+                        PersonaNumericKeypad(
+                            onKeyClick = { digit ->
+                                if (pinValue.length < 4) {
+                                    pinValue += digit
+                                }
+                            },
+                            onBackspaceClick = {
+                                if (pinValue.isNotEmpty()) {
+                                    pinValue = pinValue.dropLast(1)
+                                }
+                            },
+                            onClearClick = { pinValue = "" },
+                        )
+                    }
+                }
 
                 Spacer(modifier = Modifier.height(spacing.lg))
             }

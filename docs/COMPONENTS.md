@@ -1,137 +1,149 @@
 # Persona UI — Complete Component Catalog
 
-This catalog defines every component required to build both the **4 reference screens** (*My Finances*, *Spending*, *Budget*, *More*) and **real-world interactive applications** using `persona-ui`.
+This catalog documents every public primitive, layout, control, visualization, and P5R signature component across `:core`, `:components`, and `:charts`.
 
 **Origin Tags:**
 - **`Ref S1`** — *My Finances* (Dashboard)
 - **`Ref S2`** — *Spending* (Analytics)
 - **`Ref S3`** — *Budget* (Targets & Progress)
 - **`Ref S4`** — *More* (Menu & Settings)
-- **`Completeness`** — Not shown in the 4 static mockups, but essential for any complete app UI library
+- **`Completeness`** — General-purpose app design system components
+- **`P5R`** — Signature punk-zine collage, battle HUD, and theatrical motion kit
 
 ---
 
-## Tier 0 — Foundation Primitives (`:persona-ui:core`)
+## Tier 0 — Foundation Primitives (`:core`)
 
-| Component / Primitive | Origin | Module | Description & Key API Highlights |
-|---|---|---|---|
-| `PersonaTheme` | Core | `:core` | Root theme composable providing `PersonaColors`, `PersonaTypography`, `PersonaShapes`, `PersonaSpacing`, `PersonaBorders`, `PersonaMotion`, `LocalPersonaReducedMotion`, and `LocalIndication`. Access via `PersonaTheme.colors`, etc. |
-| `PersonaPalettes` | Core | `:core` | Built-in multi-palette presets: `PhantomCrimson` (default), `VelvetBlue`, `MidnightYellow`. |
-| `PersonaText` | Core | `:core` | `BasicText`-backed text component reading `LocalPersonaTextStyle` & `LocalPersonaContentColor`, with optional `tabularNumbers: Boolean` helper. |
-| `PersonaIcon` | Core | `:core` | `ImageVector` / `Painter` icon renderer tinted via `LocalPersonaContentColor` (no Material dependency). |
-| `CutoutSpec` & `SlantedCutoutShape` | Core | `:core` | Fixed-`Dp` offset polygon `Shape` engine (trapezoids, slanted rectangles, parallelograms, notched ribbons, speech bubbles, `PopOutClipShape`) with built-in safe-inset math & `PersonaJitter` seeded variance. |
-| `PersonaSurface` | Core | `:core` | Atomic building block: hard zero-blur offset polygon shadow + clipped fill + optional `HalftoneSpec` + `Uniform` or `Layered` asymmetric polygon borders + automatic safe content insets + `LocalPersonaContentColor` propagation. |
-| `PersonaIndication` | Core | `:core` | Custom `IndicationNodeFactory` implementing press-flash, shadow-snap recoil, and keyboard/desktop hover-focus framing. |
-| `Modifier.halftoneOverlay` | Ref S1–S4 | `:core` | Cached `drawWithCache` procedural Ben-Day dot pattern modifier (`HalftoneSpec`). |
-| `PersonaBackdrop` & `PersonaParticleField` | Ref S1–S4 / Prior Art | `:core` | Full-bleed shattered diagonal shard & halftone canvas (`CrimsonBurst`, `NoirShards`, `SlashDiagonal`, `HighlightBurst`, or custom shards), plus an optional zero-GC object-pooled SVG `PersonaParticleField` overlay gated by `LocalPersonaReducedMotion`. |
+| Component / Primitive | Origin | Description & Key API Highlights |
+|---|---|---|
+| `PersonaTheme` | Core | Root theme composable providing `PersonaColors`, `PersonaTypography`, `PersonaShapes`, `PersonaSpacing`, `PersonaBorders`, `PersonaMotion`, `LocalPersonaReducedMotion`, `LocalPersonaFeedback`, and `LocalIndication`. |
+| `PersonaPalettes` & `animatePersonaColorsAsState` | Core | Built-in WCAG AA multi-palette presets (`PhantomCrimson`, `VelvetBlue`, `MidnightYellow`) plus animated color-scheme cross-fading. |
+| `PersonaText` | Core | `BasicText`-backed text component reading `LocalPersonaTextStyle` & `LocalPersonaContentColor`, with `tabularNumbers: Boolean` and optional `TextAutoSize` support. |
+| `PersonaIcon` | Core | `ImageVector` / `Painter` icon renderer tinted via `LocalPersonaContentColor` (zero Material dependency). |
+| `CutoutSpec`, `PersonaCutouts` & `SlantedCutoutShape` | Core | Fixed-`Dp` offset polygon `Shape` engine (`SlantedCutoutShape`, `ParallelogramShape`, `NotchedRibbonShape`, `SpeechBubbleShape`, `PopOutClipShape`) with built-in safe-inset math, RTL mirroring, and deterministic `PersonaJitter`. |
+| `PersonaSurface` | Core | Atomic building block: hard zero-blur offset polygon shadow + clipped fill + optional `HalftoneSpec` + `Uniform` or `Layered` asymmetric polygon borders + automatic safe content insets + `LocalPersonaContentColor` propagation. |
+| `PersonaIndication` | Core | Custom `IndicationNodeFactory` implementing press-flash, shadow-snap recoil, and keyboard/desktop hover-focus framing. |
+| `Modifier.halftoneOverlay` | Ref S1–S4 | Cached `drawWithCache` procedural Ben-Day dot pattern modifier (`HalftoneSpec`). |
+| `PersonaBackdrop` & `PersonaParticleField` | Ref S1–S4 / P5R | Full-bleed shattered diagonal shard & halftone canvas (`CrimsonBurst`, `NoirShards`, `SlashDiagonal`, `HighlightBurst`, `StarSpiral`, or custom shards), optional `statusBarScrim`, tilted diagonal `watermarkText`, `Modifier.personaInkSplatter`, and zero-GC pooled `PersonaParticleField` gated by `LocalPersonaReducedMotion`. |
 
 ---
 
-## Tier 1 — Screen Chrome & Navigation (`:persona-ui:components`)
+## Tier 1 — Screen Chrome, Navigation & Disclosure (`:components`)
 
 | Component | Origin | Description & Key API Highlights |
 |---|---|---|
-| `PersonaScaffold` | Ref S1–S4 | Edge-to-edge screen container coordinating full-bleed `PersonaBackdrop`, `topBar`, `bottomBar` (or adaptive side rail), `snackbarHost`, and `WindowInsets` safe padding. |
-| `PersonaTitleRibbon` | Ref S1–S4 | Bold tilted `surfacePaper` trapezoid banner with thick `ink` border (`My Finances`, `Spending`, `Budget`, `More`). Supports subtle angle direction and optional single-character/word highlight. |
-| `PersonaTopBar` | Ref S2, S3 | Navigation header with centered `PersonaTitleRibbon`, optional leading navigation action (`←`), and optional trailing action slot (e.g., filter sliders). |
-| `PersonaHeroHeader` | Ref S1, S4 | Asymmetric top banner anchoring `PersonaTitleRibbon` on the start edge and an overlapping, bleeding **hero illustration / avatar slot** (`heroArt`) framed over an accent halftone burst on the end edge. |
-| `PersonaBottomBar` | Ref S1, S4 | Pitch-black angled base bar with crisp white top bevel. **Active destination pops upward** out of the bar in an angled `accentPrimary` trapezoid tile with crisp white outline and spring-animated indicator transition. |
-| `PersonaNavigationRail` | Completeness | Adaptive side-rail companion for wide/tablet/Desktop viewports using the same popped angled active tab tile language. |
-| `PersonaSectionRibbon` | Ref S1–S3 | Compact slanted sticker-tape header glued onto the top edge of content groups. Two variants: `PaperOnDark` (*This Month*, *Top Categories*, *Categories*) and `DarkBordered` (*Recent Activity*). |
+| `PersonaScaffold` | Ref S1–S4 | Edge-to-edge single-pass screen container coordinating full-bleed `PersonaBackdrop` (with `backdropWatermark` & `statusBarScrim`), `topBar`, `bottomBar` / `navigationRail`, `floatingActionButton`, `snackbarHost`, and `WindowInsets` padding. |
+| `PersonaTitleRibbon` | Ref S1–S4 | Bold tilted `surfacePaper` trapezoid banner with thick `ink` border. |
+| `PersonaTopBar` | Ref S2, S3 | Navigation header with centered `PersonaTitleRibbon`, optional leading navigation icon, and optional trailing actions. |
+| `PersonaHeroHeader` | Ref S1, S4 | Asymmetric top banner anchoring `PersonaTitleRibbon` on the start edge and an overlapping bleeding `heroArt` slot over an accent burst on the end edge. |
+| `PersonaBottomBar` | Ref S1, S4 | Pitch-black angled base bar with crisp white top bevel; active destination pops upward in a spring-animated `accentPrimary` skewed trapezoid tile. |
+| `PersonaNavigationRail` | Completeness | Adaptive side-rail companion for wide/tablet/Desktop viewports (`>= 720.dp`) sharing the popped angled active tile visual language. |
+| `PersonaTabRow` & `PersonaScrollableTabRow` | Completeness | Fixed and horizontally scrollable tab strips (`DarkStrip`, `PaperStrip`) with draw-phase sliding skewed active indicator, RTL mirroring, and slanted micro-badges. |
+| `PersonaStepIndicator` | Completeness | Multi-step progress tracker with angled parallelogram step plates, animated slanted connector beams, custom checkmark glyph, and KMP step-state helpers. |
+| `PersonaSectionRibbon` | Ref S1–S3 | Compact slanted sticker-tape header (`PaperOnDark` and `DarkBordered`). |
+| `PersonaSheetHeader` | Completeness | Standardized tilted header bar for modal bottom sheets and option pickers. |
 
 ---
 
-## Tier 2 — Slanted Layouts, Cards & Lists (`:persona-ui:components`)
+## Tier 2 — Slanted Layouts, Cards, Lists & Tables (`:components`)
 
 | Component | Origin | Description & Key API Highlights |
 |---|---|---|
-| `PersonaSlantedColumn` | Ref S3, S4 | Custom `Layout` (`MeasurePolicy`) that stacks slanted children using their adjacent edge drops so the dark canvas forms **uniform diagonal comic gutters** with zero brittle negative-padding hacks. |
+| `PersonaSlantedColumn` | Ref S3, S4 | Custom single-pass `Layout` (`MeasurePolicy`) stacking slanted children using adjacent edge drops to produce uniform diagonal comic gutters. |
 | `PersonaCard` | Ref S1–S4 | Versatile slanted container wrapping `PersonaSurface` with semantic tones (`Paper`, `AccentPrimary`, `AccentSecondary`, `Dark`) and `CutoutSpec` presets. |
-| `PersonaSplitStatRow` & `PersonaStatTile` | Ref S1 | Two-up horizontal row of staggered trapezoid tiles (*Income* / *Expenses*) with opposing subtle tilts, aligned heights, label, bold tabular metric, and `PersonaDeltaBadge`. |
-| `PersonaAccentHeroCard` | Ref S3 | High-impact `accentSecondary` (yellow/highlight) slanted banner card (*Monthly Budget — $3,000*) with label, hero tabular amount, and optional trailing inline action icon (e.g., edit pencil). |
-| `PersonaListPanel` & `PersonaListRow` | Ref S1 | Continuous slanted `surfacePaper` slab separated internally by tilted hairline dividers (*Recent Activity*), with leading `PersonaIconBadge`, bold title, optional subtitle, and trailing tabular value + timestamp. |
-| `PersonaMenuDeck` & `PersonaMenuTile` | Ref S4 | Stacked full-width alternating-tilt `surfacePaper` action strips (*Accounts*, *Goals*, *Reports*, *Notifications*, *Settings*) inside `PersonaSlantedColumn`, with chunky icon, bold title, subtitle, and tactile press inversion. |
-| `PersonaDialogueCallout` | Ref S2 / Prior Art | Signature Persona comic speech callout: custom overlap `Layout` pairing a `mascot` / `PersonaPopOutAvatar` slot with a 4-layer painter's-algorithm jagged comic speech bubble (dynamic stem anchoring + dual-axis stem-pivoted pop animation). |
-| `PersonaPopOutAvatar` & `PersonaAvatarCluster` | Ref S1, S4 / Prior Art | Layered 3-polygon slanted avatar frame where foreground artwork breaks above the top edge while clipping cleanly to the slanted bottom edge; `PersonaAvatarCluster` draws overlapping multi-participant portraits in 2 passes (all backings, then all frames/portraits). |
-| `Modifier.personaConnectingSpine` | Prior Art | Optional jagged black connecting ribbon linking consecutive timeline/activity/chat rows with deterministic alternating horizontal shifts and animated draw progress (pure KMP Canvas, no `BlurMaskFilter`). |
-| `PersonaSloganBanner` | Ref S4 | Angled `surfaceDark` box with crisp `borderOnDark` white outline (*"Plan smart. Live better."*) paired with an optional decorative silhouette/skyline artwork slot. |
+| `PersonaSplitStatRow` & `PersonaStatTile` | Ref S1 | Two-up horizontal row of opposing-tilt trapezoid metric tiles with auto-sizing tabular numerals and `PersonaDeltaBadge`. |
+| `PersonaAccentHeroCard` | Ref S3 | High-impact `accentSecondary` slanted banner card with label, auto-sizing hero amount, and trailing inline action slot. |
+| `PersonaListPanel`, `PersonaListRow` & `PersonaSlantedDivider` | Ref S1 | Continuous slanted `surfacePaper` slab separated internally by tilted hairline dividers, with leading badge, bold title/subtitle, and trailing tabular value + caption. |
+| `PersonaMenuDeck` & `PersonaMenuTile` | Ref S4 | Stacked full-width alternating-tilt `surfacePaper` action strips inside `PersonaSlantedColumn` with tactile press color inversion. |
+| `PersonaAccordion` & `PersonaCollapsibleSectionHeader` | Completeness | Expandable disclosure panels (`PaperBody`, `DarkBody`) with exclusive/multi-expand `toggleAccordionIds` reducer and slanted collapsible section headers with animated chevrons. |
+| `PersonaSettingRow` & `PersonaToggleRow` | Completeness | Production settings list rows with optional loading shimmer (`PersonaSettingRow`) and merged-semantics `PersonaSwitch` toggle rows (`PersonaToggleRow`). |
+| `PersonaSelectableOptionCard` & `PersonaPaletteSwatchStrip` | Completeness | Slanted selectable option cards with stepped `personaSelectionSlash` cursor and 3-color live palette swatch strips. |
+| `PersonaDataTable` | Completeness | Sortable ledger table (`PaperLedger`, `DarkLedger`) with slanted full-bleed header ribbon, geometric sort chevrons, zebra striping, `PersonaSlantedDivider` rules, skewed active-row accent stripe, tabular numeric alignment, and pure-KMP `sortTableRows` / `toggleTableSort` helpers. |
+| `PersonaDialogueCallout` | Ref S2 | Custom overlap `Layout` pairing a `mascot` / `PersonaPopOutAvatar` slot with a 4-layer painter's-algorithm jagged comic speech bubble and stem-pivoted pop animation. |
+| `PersonaPopOutAvatar` & `PersonaAvatarCluster` | Ref S1, S4 | Layered 3-polygon slanted avatar frame where foreground artwork breaks above the top edge while clipping cleanly to the slanted bottom edge. |
+| `Modifier.personaConnectingSpine` | Completeness | Jagged comic connecting ribbon linking consecutive timeline/activity rows with deterministic alternating horizontal shifts. |
+| `PersonaSloganBanner` | Ref S4 | Angled `surfaceDark` box with white outline paired with decorative silhouette/skyline artwork. |
 
 ---
 
-## Tier 3 — Interactive Controls, Badges & Form Inputs (`:persona-ui:components`)
+## Tier 3 — Interactive Controls, Badges & Form Inputs (`:components`)
 
 | Component | Origin | Description & Key API Highlights |
 |---|---|---|
-| `PersonaButton` | Ref S3 | Skewed parallelogram CTA (*Adjust Budget*) with contrast outline, hard offset shadow, optional leading icon, and optional signature trailing directional chevron (`>`). Variants: `Primary` (`accentPrimary`), `Secondary` (`accentSecondary`), `Paper`, `OutlineDark`, `Danger`. |
-| `PersonaIconButton` | Ref S2, S3 | High-contrast icon button (back arrow, filter sliders, edit pencil) with guaranteed `48.dp` touch target and angular focus/press frame. |
-| `PersonaSegmentedControl` | Ref S2 | Skewed horizontal selector strip (`1M / 3M / 6M / 1Y`). The selected `accentPrimary` parallelogram **smoothly animates position and rises taller** above the unselected strip bounds. |
-| `PersonaIconBadge` | Ref S1, S3 | Color-blocked icon frame supporting `Circular` (Ref S1 *Recent Activity*) and `SkewedSticker` (Ref S3 *Categories*) shapes. |
-| `PersonaDeltaBadge` | Ref S1 | Sharp triangular trend indicator (`▲ +12.5%`, `▲ +6.1%`, `▼ -3.2%`) using `positive`/`danger` semantic tones and tabular figures. |
-| `PersonaAlertBadge` | Ref S3 | High-contrast warning glyph (`▲!`) and compact percentage/status pill (`104%`) for threshold/overflow states. |
-| `PersonaTextField` | Completeness | Built on Foundation `BasicTextField` (`TextFieldState`) — slanted paper/dark container, tilted top label ribbon, `accentPrimary` cursor & selection highlight, helper/error message strip with alert shake. |
-| `PersonaSwitch` | Completeness | Parallelogram track with thick ink outline and snapping angled/diamond thumb that flips fill to `accentPrimary` when checked. |
-| `PersonaCheckbox` | Completeness | Slightly skewed square ink-bordered box with bold comic checkmark path animation. |
-| `PersonaRadioButton` | Completeness | Angular diamond/rotated-square indicator with snappy inner `accentPrimary` fill. |
-| `PersonaSlider` | Completeness | Skewed track bar with bold fill, sharp diamond/chevron thumb, and optional floating `PersonaChartTooltip` showing scrubbed value. |
-| `PersonaChip` | Completeness | Compact slanted filter/choice tag toggling between `Paper`/`Dark` and `AccentPrimary` with crisp border inversion. |
+| `PersonaButton` | Ref S3 | Skewed parallelogram CTA (`Primary`, `Secondary`, `Paper`, `OutlineDark`, `Danger`) with contrast outline, hard offset shadow, press-snap recoil, and optional trailing chevron (`>`). |
+| `PersonaIconButton` & `PersonaActionPlate` | Ref S2, S3 / Completeness | High-contrast icon buttons (`Ghost`, `PaperPlate`, `AccentPlate`, `DarkPlate`, `>= 48.dp` target) and compact slanted action plates. |
+| `PersonaFab` & `PersonaExtendedFab` | Completeness | Floating action buttons in `Cutout` and 12-point `Starburst` silhouettes across 4 semantic styles and 3 accessible sizes, plus collapsible extended FAB with hard-shadow press-snap physics. |
+| `PersonaSegmentedControl` | Ref S2 | Skewed horizontal selector strip whose active `accentPrimary` parallelogram slides smoothly in the draw phase and rises taller than unselected bounds. |
+| `PersonaIconBadge` | Ref S1, S3 | Color-blocked icon frame supporting `Circular` and `SkewedSticker` shapes. |
+| `PersonaDeltaBadge` | Ref S1 | Sharp triangular trend indicator (`▲ +12.5%`, `▼ -3.2%`) with decoupled direction & semantic tone and tabular figures. |
+| `PersonaWarningTriangle`, `PersonaStatusTag` & `PersonaStarburstSticker` | Ref S3 / Completeness | High-contrast warning glyph (`▲!`), slanted status pill, and spiky starburst micro-stickers (`NEW`, `LIVE`). |
+| `PersonaTextField` | Completeness | Foundation `BasicTextField(TextFieldState)` with slanted container, tilted top label ribbon, focus/error border snap, and custom selection highlight. |
+| `PersonaSearchBar` | Completeness | Paper & Dark search input with custom geometric search/clear glyphs, IME search action, focus accent border, and tokenized `matchesSearchQuery` helper. |
+| `PersonaDropdownField` | Completeness | Paper & Dark dropdown selector with deferred-read animated chevron and `personaSelectionSlash` popup menu + KMP option navigation helpers. |
+| `PersonaNumberStepper` | Completeness | Slanted `− / value / +` stepper (`DarkSurface`, `AccentHighlight`, `PaperNeutral`) with geometric vector glyphs, optional tappable value plate, and overflow-safe `stepNumberValue` math. |
+| `PersonaCalendarDatePicker` | Completeness | Zero-dependency pure-KMP Gregorian calendar (`DarkCanvas`, `PaperSheet`) with slanted month ribbon, parallelogram nav chevrons, skewed selected-date stamps, range slabs, today frame, and event markers. |
+| `PersonaPinField` & `PersonaNumericKeypad` | Completeness | Diamond-slot passcode indicator with visibility toggle + error state, paired with a slanted `3×4` high-contrast numeric keypad. |
+| `PersonaSwitch`, `PersonaCheckbox`, `PersonaRadioButton` | Completeness | Parallelogram switch with snapping thumb, skewed ink-bordered checkbox with comic checkmark path, and diamond radio button (`>= 48.dp` touch targets & `Role` semantics). |
+| `PersonaSlider` & `PersonaChip` | Completeness | Skewed slider track with diamond thumb, keyboard step support, and floating notched value tooltip; compact slanted filter/choice chips. |
 
 ---
 
-## Tier 4 — Data Visualizations & Financial Widgets (`:persona-ui:charts`)
+## Tier 4 — Data Visualizations & Financial Widgets (`:charts`)
 
 > Built from scratch inside `:charts` with **zero third-party charting dependencies**, consuming `:core` directly.
 
 | Component | Origin | Description & Key API Highlights |
 |---|---|---|
-| `PersonaProgressBar` | Ref S3 | Skewed linear progress bar supporting standard `0f..1f` fills, custom series colors, and explicit **`>1f` overflow/danger mode** (shifts to `danger` fill with optional summary footer like `"$3,120.20 spent"` / `"104%"`). |
-| `PersonaBudgetRow` | Ref S3 | Slanted category card combining `PersonaIconBadge`, category title, ratio readout (`$1,050 / $1,000`), inline `PersonaProgressBar`, and trailing `PersonaAlertBadge` when over limit. |
-| `PersonaSparkline` | Ref S1 | Intentionally **angular jagged polyline** (sharp vertices, no soft Bezier smoothing) with translucent vertical fill wash underneath and animated trace-in reveal. |
-| `PersonaHeroMetricCard` | Ref S1 | Asymmetric `surfacePaper` panel composing a title (`Total Balance`), `metricHero` tabular amount (`$4,320.50`), `PersonaDeltaBadge`, and trailing `PersonaSparkline`. |
-| `PersonaLineChart` | Ref S2 | Dark canvas plot with subtle vertical gridlines, crisp Y/X axis ticks, angular white polyline, translucent dark gradient area fill, bold `accentPrimary` circular point markers, touch/pointer scrubbing, and animated floating `PersonaChartTooltip` (`$142.30`) with bottom pointer notch. |
-| `PersonaPieChart` & `PersonaChartLegend` | Ref S2 | Thick ink-outlined pie (or optional donut) chart with vivid solid `chartSeries` slices, tap/hover slice pop-out, paired with an aligned colored-dot + label + right-aligned tabular percentage legend (`34%`, `28%`, `21%`, `17%`). |
+| `PersonaProgressBar` & `PersonaProgressBarWithSummary` | Ref S3 | Skewed linear progress bar supporting standard `0f..1f` fills, custom series colors, and explicit `>1f` overflow/danger treatment with tabular summary footer. |
+| `PersonaBudgetRow` | Ref S3 | Slanted category card combining `PersonaIconBadge`, title, ratio readout, inline `PersonaProgressBar`, and trailing warning glyph. |
+| `PersonaSparkline` | Ref S1 | Angular jagged polyline with translucent vertical fill wash and trace-in reveal. |
+| `PersonaHeroMetricCard` | Ref S1 | Asymmetric `surfacePaper` hero panel composing label, auto-sizing `metricHero` tabular amount, `PersonaDeltaBadge`, and trailing `PersonaSparkline`. |
+| `PersonaLineChart` | Ref S2 | Dark canvas plot with vertical gridlines, Y/X axes, angular polyline, dark gradient area fill, bold point markers, tap/drag scrubbing, and floating notched `PersonaChartTooltip`. |
+| `PersonaPieChart` & `PersonaChartLegend` | Ref S2 | Thick ink-outlined pie (or donut) chart with tap/hover slice pop-out and aligned tabular percentage legend. |
+| `PersonaBarChart` | Completeness | Single-pass `Layout` + `drawWithCache` angled comic bar chart supporting both grouped/single **Vertical** bars and **Horizontal** ranked bars with floating notched tooltips. |
+| `PersonaTelemetryGauge` & `PersonaDualTelemetryStrip` | P5R | High-contrast neon-accented dual-stat gauges with dimmed leading-zero slanted tabular numerals (`HP 418 / SP 240`). |
 
 ---
 
-## Tier 5 — Overlays, Feedback & Async States (`:persona-ui:components`)
+## Tier 5 — Overlays, Feedback & Async States (`:components`)
 
 | Component | Origin | Description & Key API Highlights |
 |---|---|---|
-| `PersonaDialog` | Completeness | Modal dialog with dark halftone scrim, diagonal cut-in entrance, overlapping `PersonaTitleRibbon`, body slot, and parallelogram action row. |
-| `PersonaPopupMenu` | Completeness / Prior Art | Anchored `Popup` wrapped in a layered asymmetric polygon frame (inspired by `persona-im`'s `SeasonMenu`), with bold stacked action rows and keyboard/outside-tap dismissal. |
-| `PersonaBottomSheet` | Completeness | Custom slanted top-edge sheet sliding up over a bold ink scrim (replaces rounded Material `ModalBottomSheet`), with swipe-to-dismiss gesture support. |
-| `PersonaSnackbar` & `PersonaSnackbarHost` | Completeness | Angled ink-bordered notification ticker with semantic status stripe (`Info`, `Positive`, `Danger`) and optional slanted action button. |
-| `PersonaLoadingIndicator` & `PersonaSkeleton` | Completeness / Prior Art | Kinetic diagonal-stripe ink shimmer clipped to any `CutoutSpec`, plus a bold geometric star/slash loader and a stepped organic comic dot-bubble indicator (inspired by `persona-im`'s `TypingIndicator`). |
-| `PersonaStateBanner` | Completeness | Turnkey Empty / Error / Offline screen state composing `PersonaDialogueCallout` (with optional mascot slot) + retry `PersonaButton`. |
+| `PersonaDialog` & `PersonaDialogCard` | Completeness | Modal dialog with dark halftone scrim, diagonal cut-in entrance, overlapping `PersonaTitleRibbon`, body slot, and parallelogram actions — plus windowless `PersonaDialogCard` for in-tree navigation scenes. |
+| `PersonaPopupMenu` | Completeness | Anchored `Popup` wrapped in a layered asymmetric polygon frame with stacked action rows and keyboard/outside-tap dismissal. |
+| `PersonaBottomSheet` | Completeness | Custom slanted top-edge sheet over a dark ink scrim with swipe-to-dismiss gesture support (zero Material 3 dependency). |
+| `PersonaTooltipBox` & `PersonaTooltipBubble` | Completeness | Hover, long-press, and controlled tooltip container (`Paper`, `Dark`, `Accent`) with auto-flip & edge-clamping notch placement math (`computeTooltipPlacement`). |
+| `PersonaSnackbar` & `PersonaSnackbarHost` | Completeness | Angled ink-bordered notification ticker (`Info`, `Positive`, `Danger`) with coroutine-serialized queueing and optional slanted action button. |
+| `PersonaInlineBanner` | Completeness | Compact slanted inline status strip (`Info`, `Warning`, `Danger`) with optional inline action plate. |
+| `PersonaLoadingIndicator` & `PersonaSkeletonCard` | Completeness | Kinetic diagonal-stripe ink shimmer clipped to any `CutoutSpec`, geometric star/slash loader, and stepped organic dot-bubble indicator. |
+| `PersonaStateBanner` | Completeness | Turnkey Empty / Error / Offline screen state composing `PersonaDialogueCallout` + retry `PersonaButton`. |
 
 ---
 
-## Screen-to-Component Traceability Matrix
+## Tier 6 — Authentic P5R Collage, Command & Theatrical Components (`:core` & `:components`)
+
+| Component / Primitive | Module | Description & Key API Highlights |
+|---|---|---|
+| `PersonaRansomText` | `:core` | Deterministic per-character ransom-note cutout typography (`Headline`, `InvertedAccent`, `CommandHighlight`, `Impact`) with merged TalkBack semantics. |
+| `PersonaStarburstShape`, `PersonaSteppedPanelShape`, `PersonaSweepRibbonShape` | `:core` | Organic non-quad silhouettes: spiky explosion polygons, multi-tier staircase panels, and curved-sweep dialogue ribbons. |
+| `PersonaBackdropPreset.StarSpiral`, `watermarkText`, `Modifier.personaInkSplatter` | `:core` | Concentric nested monochrome star-spiral zine backdrop, tilted low-contrast background watermark typography, and deterministic corner ink-splatter flecks. |
+| `Modifier.personaSelectionSlash` | `:core` | Dual-layer colliding skewed accent shards oscillating at stepped ~12fps cut-out cadence on active/selected states (frozen under `LocalPersonaReducedMotion`). |
+| `PersonaCommandMenu` | `:components` | Iconic angled fan-out / vertical deck action menu with crimson laser-beam connector lines, `maxItemWidth` wide-screen clamping, keycap badges, ransom-highlighted active labels, and tilted subtitles. |
+| `PersonaStampBadge` & `PersonaStarburstBadge` | `:components` | Distressed rubber-stamp frame (`LEADER`) and spiky explosion rank/status badge (`BATON 3 MAX`). |
+| `PersonaKeycapPrompt` & `PersonaActionHintBar` | `:components` | Sticker-cut white-outlined dark action hints (`Reset`, `Cut-In`, `Back`, `1 MORE!`) for footers and keyboard/gamepad affordances. |
+| `PersonaModifierChip` | `:components` | Angled buff/debuff directional status chip (`ATK ↑`, `DEF ↓`, `AGI ↑`) with stacked vector chevrons. |
+| `PersonaSteppedStatCard` | `:components` | Multi-tier cascading paper header + staircase-notched key-value telemetry card. |
+| `PersonaTransitionHost` & `PersonaWipeOverlay` | `:components` | Physical screen/tab switcher supporting `DiagonalSlashWipe`, `StarBurstWipe`, and `PaperCutSlide` wipes (degrades to instant swap under `LocalPersonaReducedMotion`). |
+| `PersonaImpactCallout` & `PersonaCutInBanner` | `:components` | Theatrical full-impact ransom starburst overlay (`1 MORE!`, `GOAL MET!`) and horizontal eye-slash cut-in strip. |
+| `LocalPersonaFeedback` | `:core` | Pluggable `PersonaFeedbackController` (`Select`, `Confirm`, `Cancel`, `TabSlash`, `Impact`) with Android haptic defaults and open SFX callback. |
+
+---
+
+## Reference Screen Traceability Matrix
 
 | Reference Screen | Composed From |
 |---|---|
-| **Screen 1 — My Finances** | `PersonaScaffold` + `PersonaBackdrop(CrimsonBurst)` + `PersonaHeroHeader` + `PersonaHeroMetricCard` (`PersonaSparkline` + `PersonaDeltaBadge`) + `PersonaSectionRibbon(PaperOnDark)` + `PersonaSplitStatRow` (`PersonaStatTile` ×2) + `PersonaSectionRibbon(DarkBordered)` + `PersonaListPanel` (`PersonaListRow` ×3 + `PersonaIconBadge(Circular)`) + `PersonaBottomBar` |
-| **Screen 2 — Spending** | `PersonaScaffold` + `PersonaBackdrop(NoirShards)` + `PersonaTopBar` (`PersonaIconButton` ×2 + `PersonaTitleRibbon`) + `PersonaSegmentedControl` + `PersonaLineChart` (`PersonaChartTooltip`) + `PersonaSectionRibbon(PaperOnDark)` + `PersonaCard` (`PersonaPieChart` + `PersonaChartLegend`) + `PersonaDialogueCallout` |
-| **Screen 3 — Budget** | `PersonaScaffold` + `PersonaBackdrop(SlashDiagonal)` + `PersonaTopBar` + `PersonaAccentHeroCard` + `PersonaProgressBar(overflow)` + `PersonaSectionRibbon(PaperOnDark)` + `PersonaSlantedColumn` (`PersonaBudgetRow` ×4 + `PersonaIconBadge(SkewedSticker)` + `PersonaAlertBadge`) + `PersonaButton(Primary, trailingChevron)` |
-| **Screen 4 — More** | `PersonaScaffold` + `PersonaBackdrop(HighlightBurst)` + `PersonaHeroHeader` + `PersonaMenuDeck` (`PersonaSlantedColumn` + `PersonaMenuTile` ×5) + `PersonaSloganBanner` + `PersonaBottomBar` |
-
----
-
-## Tier 6 — Authentic P5R Collage, Command & Theatrical Components *(v2 — Phases 7–9)*
-
-**Origin Tags:** **`P5R Status`** (`p5r-status-hud.jpg`), **`P5R Command`** (`p5r-command-menu.jpg`), **`P5R Battle`** (`p5r-battle-pixie.jpg` / `p5r-battle-1more.jpg`), **`Sudo Interview`** (Famitsu / CEDEC).
-
-| Component / Primitive | Origin | Module | Description & Key API Highlights |
-|---|---|---|---|
-| `PersonaRansomText` | P5R Battle / Command | `:core` | Deterministic per-character ransom-note cutout typography (`Headline`, `InvertedAccent`, `CommandHighlight`, `Impact`) with merged TalkBack semantics. |
-| `PersonaStarburstShape`, `PersonaSteppedPanelShape`, `PersonaSweepRibbonShape` | P5R Status / Battle | `:core` | Organic non-quad silhouettes: spiky explosion polygons, multi-tier staircase panels, and curved-sweep dialogue ribbons. |
-| `PersonaBackdropPreset.StarSpiral`, `watermarkText`, `Modifier.personaInkSplatter` | P5R Status / Command | `:core` | Concentric nested monochrome star-spiral zine backdrop, tilted low-contrast background watermark typography, and deterministic corner ink-splatter flecks. |
-| `Modifier.personaSelectionSlash` | P5R Command / Battle | `:core` | Dual-layer colliding skewed accent shards oscillating at stepped ~12fps cut-out cadence on active/selected states (frozen under `LocalPersonaReducedMotion`). |
-| `PersonaCommandMenu` | P5R Battle | `:components` | Iconic angled fan-out / staggered action menu with crimson laser-beam connector lines, keycap icons, ransom-highlighted active labels, and tilted subtitles. |
-| `PersonaStampBadge` & `PersonaStarburstBadge` | P5R Status / Battle | `:components` | Distressed rubber-stamp frame (`LEADER`, `OVER CAP`) and spiky explosion rank/status badge (`RANK 3 MAX`). |
-| `PersonaKeycapPrompt` & `PersonaActionHintBar` | P5R Battle / Command | `:components` | Sticker-cut white-outlined dark action hints (`Back`, `Confirm`, `Analyze`, `Rush`) for footers and keyboard/gamepad affordances. |
-| `PersonaModifierChip` | P5R Battle | `:components` | Angled buff/debuff directional status chip (`ATK ↓`, `DEF ↑`, `AGI ↓`) with stacked vector chevrons. |
-| `PersonaSteppedStatCard` | P5R Status | `:components` | Multi-tier cascading paper header + staircase-notched key-value telemetry card. |
-| `PersonaTelemetryGauge` | P5R Status / Command | `:charts` | High-contrast neon-accented dual-stat gauge with dimmed leading-zero slanted tabular numerals (`068 / 593`). |
-| `PersonaTransitionHost` | Sudo Interview | `:components` | Physical screen/tab switcher supporting `DiagonalSlashWipe`, `StarBurstWipe`, and `PaperCutSlide` wipes (honors `LocalPersonaReducedMotion`). |
-| `PersonaImpactCallout` & `PersonaCutInBanner` | P5R Battle | `:components` | Theatrical full-impact ransom starburst overlay (`1 MORE!`, `GOAL MET!`) and horizontal eye-slash cut-in strip. |
-| `LocalPersonaFeedback` | Sudo Interview | `:core` | Pluggable `PersonaFeedbackController` (`Select`, `Confirm`, `Cancel`, `TabSlash`, `Impact`) with Android haptic defaults and custom SFX hook. |
+| **My Finances** | `PersonaScaffold` + `PersonaBackdrop(CrimsonBurst)` + `PersonaHeroHeader` + `PersonaHeroMetricCard` (`PersonaSparkline` + `PersonaDeltaBadge`) + `PersonaSectionRibbon(PaperOnDark)` + `PersonaSplitStatRow` (`PersonaStatTile` ×2) + `PersonaSectionRibbon(DarkBordered)` + `PersonaListPanel` (`PersonaListRow` ×3 + `PersonaIconBadge(Circular)`) + `PersonaBottomBar` |
+| **Spending** | `PersonaScaffold` + `PersonaBackdrop(NoirShards)` + `PersonaTopBar` + `PersonaSegmentedControl` + `PersonaLineChart` (`PersonaChartTooltip`) + `PersonaSectionRibbon(PaperOnDark)` + `PersonaCard` (`PersonaPieChart` + `PersonaChartLegend`) + `PersonaDialogueCallout` |
+| **Budget** | `PersonaScaffold` + `PersonaBackdrop(SlashDiagonal)` + `PersonaTopBar` + `PersonaAccentHeroCard` + `PersonaProgressBarWithSummary` + `PersonaSectionRibbon(PaperOnDark)` + `PersonaSlantedColumn` (`PersonaBudgetRow` ×4 + `PersonaIconBadge(SkewedSticker)` + `PersonaWarningTriangle`) + `PersonaButton(Primary, trailingChevron)` |
+| **More** | `PersonaScaffold` + `PersonaBackdrop(HighlightBurst)` + `PersonaHeroHeader` + `PersonaMenuDeck` (`PersonaSlantedColumn` + `PersonaMenuTile` ×5) + `PersonaSloganBanner` + `PersonaBottomBar` / `PersonaNavigationRail` |

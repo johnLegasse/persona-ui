@@ -12,8 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -57,12 +55,11 @@ public fun PersonaCoreShowcase(
             preset = backdropPreset,
             modifier = modifier.fillMaxSize(),
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
-                    .padding(spacing.lg),
-                verticalArrangement = Arrangement.spacedBy(spacing.md),
+            CenteredGalleryScrollColumn(
+                maxWidth = 680.dp,
+                horizontalPadding = spacing.lg,
+                verticalPadding = spacing.lg,
+                verticalSpacing = spacing.md,
             ) {
                 PersonaSurface(
                     shape = PersonaTheme.shapes.titleRibbon,

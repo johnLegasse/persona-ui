@@ -28,8 +28,16 @@ tasks.withType<Test>().configureEach {
         providers.systemProperty("persona.recordGoldens").orElse("false").get(),
     )
     systemProperty(
+        "persona.generateMedia",
+        providers.systemProperty("persona.generateMedia").orElse("false").get(),
+    )
+    systemProperty(
         "persona.goldenDir",
         projectDir.resolve("src/desktopTest/resources/goldens").absolutePath,
+    )
+    systemProperty(
+        "persona.mediaDir",
+        rootProject.projectDir.resolve("docs/media").absolutePath,
     )
     systemProperty(
         "persona.diffDir",

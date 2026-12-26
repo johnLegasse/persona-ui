@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -74,7 +75,7 @@ public fun PersonaP5CoreShowcase(
             watermarkColor = colors.accentPrimary,
             modifier = modifier.fillMaxSize(),
         ) {
-            Column(
+            Box(
                 modifier = Modifier
                     .fillMaxSize()
                     .personaInkSplatter(
@@ -83,10 +84,16 @@ public fun PersonaP5CoreShowcase(
                         count = 22,
                         zone = PersonaSplatterZone.Corners,
                     )
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = spacing.lg, vertical = spacing.lg),
-                verticalArrangement = Arrangement.spacedBy(spacing.md),
+                    .verticalScroll(rememberScrollState()),
+                contentAlignment = Alignment.TopCenter,
             ) {
+                Column(
+                    modifier = Modifier
+                        .widthIn(max = 680.dp)
+                        .fillMaxWidth()
+                        .padding(horizontal = spacing.lg, vertical = spacing.lg),
+                    verticalArrangement = Arrangement.spacedBy(spacing.md),
+                ) {
                 // 1. Ransom Headline (`ComMAnD`)
                 PersonaRansomText(
                     text = "COMMAND",
@@ -244,6 +251,7 @@ public fun PersonaP5CoreShowcase(
                 }
 
                 Spacer(modifier = Modifier.height(spacing.md))
+                }
             }
         }
     }

@@ -1,8 +1,6 @@
 package be.kichi.personaui.gallery
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
@@ -26,12 +24,14 @@ public fun PersonaTypographySpecimen(
         val colors = PersonaTheme.colors
         val typography = PersonaTheme.typography
 
-        Column(
+        CenteredGalleryScrollColumn(
             modifier = modifier
                 .fillMaxSize()
-                .background(colors.canvas)
-                .padding(24.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
+                .background(colors.canvas),
+            maxWidth = 680.dp,
+            horizontalPadding = 24.dp,
+            verticalPadding = 24.dp,
+            verticalSpacing = 16.dp,
         ) {
             PersonaText(
                 text = "My Finances",

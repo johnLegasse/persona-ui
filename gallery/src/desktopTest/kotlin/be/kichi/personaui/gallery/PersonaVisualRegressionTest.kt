@@ -306,6 +306,27 @@ internal class PersonaVisualRegressionTest {
     }
 
     @Test
+    fun `phase 10 p5 interactive hub adapts cleanly to 960dp desktop 2 pane layout`() {
+        PersonaGoldenHarness.verifyGolden(
+            name = "p5_interactive_hub_desktop_960dp",
+            widthDp = 960,
+            heightDp = 640,
+            densityScale = 1.5f,
+        ) {
+            PersonaTheme(
+                colors = PersonaPalettePreset.PhantomCrimson.toColors(),
+                reducedMotion = true,
+            ) {
+                PersonaP5InteractiveHubScreen(
+                    palette = PersonaPalettePreset.PhantomCrimson,
+                    onSelectPalette = {},
+                    onBackClick = {},
+                )
+            }
+        }
+    }
+
+    @Test
     fun `app patterns and pin showcase matches phantom crimson golden`() {
         PersonaGoldenHarness.verifyGolden(
             name = "app_patterns_crimson",

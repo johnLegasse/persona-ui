@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.remember
@@ -120,33 +121,40 @@ public fun PersonaCommandMenu(
     laserColor: Color = PersonaTheme.colors.accentPrimary,
     secondarySlashColor: Color = PersonaTheme.colors.accentSecondary,
     itemSpacing: Dp = 8.dp,
+    maxItemWidth: Dp = 380.dp,
 ) {
     val geometry = remember(actions.size, layout) {
         computeCommandFanGeometry(count = actions.size, layout = layout)
     }
 
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .personaCommandLaserLines(
-                itemCount = actions.size,
-                layout = layout,
-                laserColor = laserColor,
-            )
-            .padding(vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(itemSpacing),
+    Box(
+        modifier = modifier,
+        contentAlignment = Alignment.TopCenter,
     ) {
-        actions.fastForEachIndexed { index, action ->
-            val geom = geometry[index]
-            val isSelected = action.id == selectedId
-            CommandActionStrip(
-                action = action,
-                selected = isSelected,
-                offsetX = geom.offsetXDp.dp,
-                rotationDegrees = geom.rotationDegrees,
-                secondarySlashColor = secondarySlashColor,
-                onClick = { onSelect(action) },
-            )
+        Column(
+            modifier = Modifier
+                .widthIn(max = maxItemWidth)
+                .fillMaxWidth()
+                .personaCommandLaserLines(
+                    itemCount = actions.size,
+                    layout = layout,
+                    laserColor = laserColor,
+                )
+                .padding(vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(itemSpacing),
+        ) {
+            actions.fastForEachIndexed { index, action ->
+                val geom = geometry[index]
+                val isSelected = action.id == selectedId
+                CommandActionStrip(
+                    action = action,
+                    selected = isSelected,
+                    offsetX = geom.offsetXDp.dp,
+                    rotationDegrees = geom.rotationDegrees,
+                    secondarySlashColor = secondarySlashColor,
+                    onClick = { onSelect(action) },
+                )
+            }
         }
     }
 }

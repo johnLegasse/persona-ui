@@ -1,6 +1,7 @@
 package be.kichi.personaui.gallery
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -8,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -111,7 +113,7 @@ public fun PersonaP5HudShowcase(
             watermarkColor = colors.accentPrimary,
             modifier = modifier.fillMaxSize(),
         ) {
-            Column(
+            Box(
                 modifier = Modifier
                     .fillMaxSize()
                     .personaInkSplatter(
@@ -120,10 +122,16 @@ public fun PersonaP5HudShowcase(
                         count = 20,
                         zone = PersonaSplatterZone.Corners,
                     )
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = spacing.md, vertical = spacing.md),
-                verticalArrangement = Arrangement.spacedBy(spacing.md),
+                    .verticalScroll(rememberScrollState()),
+                contentAlignment = Alignment.TopCenter,
             ) {
+                Column(
+                    modifier = Modifier
+                        .widthIn(max = 680.dp)
+                        .fillMaxWidth()
+                        .padding(horizontal = spacing.md, vertical = spacing.md),
+                    verticalArrangement = Arrangement.spacedBy(spacing.md),
+                ) {
                 // Row 1: Buff/Debuff Modifier Chips + Rubber Stamp
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -192,6 +200,7 @@ public fun PersonaP5HudShowcase(
                 }
 
                 Spacer(modifier = Modifier.height(spacing.sm))
+                }
             }
         }
     }

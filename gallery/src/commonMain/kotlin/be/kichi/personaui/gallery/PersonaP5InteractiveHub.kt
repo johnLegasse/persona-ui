@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -112,9 +113,12 @@ private fun PersonaModifierDirection.next(): PersonaModifierDirection = when (th
 
 /**
  * Interactive P5R Battle & Status HUD sandbox connecting [PersonaCommandMenu],
- * [PersonaSteppedStatCard], live [PersonaDualTelemetryStrip] HP/SP gauges, tappable
- * [PersonaModifierChip]s, [PersonaStampBadge], [PersonaStarburstBadge], [PersonaCutInBanner],
- * [PersonaImpactCallout], [PersonaActionHintBar], and `PersonaTheme.feedback` haptics.
+ * [PersonaSteppedStatCard], live [PersonaDualTelemetryStrip] HP/SP meters, [PersonaStarburstBadge],
+ * tappable [PersonaModifierChip]s, [PersonaCutInBanner], [PersonaImpactCallout], and
+ * [PersonaActionHintBar].
+ *
+ * Adapts to a 2-pane battle HUD on expanded desktop/tablet viewports (`>= 720.dp`) while keeping
+ * a compact stacked layout on phones.
  */
 @Composable
 public fun PersonaP5InteractiveHubScreen(
@@ -128,6 +132,7 @@ public fun PersonaP5InteractiveHubScreen(
     val feedback = PersonaTheme.feedback
     val snackbarHostState = rememberPersonaSnackbarHostState()
     val scope = rememberCoroutineScope()
+    val isExpanded = isExpandedViewport()
 
     var selectedCommandId by remember { mutableStateOf("persona") }
     var hp by remember { mutableIntStateOf(418) }
@@ -142,6 +147,47 @@ public fun PersonaP5InteractiveHubScreen(
 
     val notify: (String, PersonaSnackbarTone) -> Unit = { msg, tone ->
         scope.launch { snackbarHostState.showSnackbar(message = msg, tone = tone) }
+    }
+
+    val handleCommandSelect: (PersonaCommandAction) -> Unit = { action ->
+        selectedCommandId = action.id
+        when (action.id) {
+            "persona" -> {
+                feedback.trigger(PersonaFeedbackEvent.Confirm)
+                sp = (sp - 8).coerceAtLeast(0)
+                notify("Cast Eigaon! SP is now $sp", PersonaSnackbarTone.Info)
+            }
+
+            "baton" -> {
+                batonRank = (batonRank % 3) + 1
+                showCutIn = true
+            }
+
+            "item" -> {
+                feedback.trigger(PersonaFeedbackEvent.Confirm)
+                hp = (hp + 45).coerceAtMost(593)
+                notify("Used Bead! HP restored to $hp", PersonaSnackbarTone.Positive)
+            }
+
+            "guard" -> {
+                feedback.trigger(PersonaFeedbackEvent.Select)
+                sp = (sp + 15).coerceAtMost(359)
+                notify("Guarding! Recovered SP to $sp", PersonaSnackbarTone.Info)
+            }
+
+            "attack" -> {
+                showImpact = true
+            }
+        }
+    }
+
+    val handleReset: () -> Unit = {
+        feedback.trigger(PersonaFeedbackEvent.Select)
+        hp = 418
+        sp = 240
+        batonRank = 3
+        showCutIn = false
+        notify("HUD stats reset", PersonaSnackbarTone.Info)
     }
 
     Box(modifier = modifier.fillMaxSize()) {
@@ -171,6 +217,7 @@ public fun PersonaP5InteractiveHubScreen(
                                     showPaletteMenu = true
                                 },
                                 contentDescription = "Switch palette",
+                                style = PersonaIconButtonStyle.DarkPlate,
                             ) {
                                 PersonaIcon(GalleryIcons.FilterSliders, contentDescription = null)
                             }
@@ -196,7 +243,7 @@ public fun PersonaP5InteractiveHubScreen(
             },
             snackbarHost = { PersonaSnackbarHost(hostState = snackbarHostState) },
         ) { innerPadding ->
-            Column(
+            Box(
                 modifier = Modifier
                     .fillMaxSize()
                     .personaInkSplatter(
@@ -206,164 +253,157 @@ public fun PersonaP5InteractiveHubScreen(
                         zone = PersonaSplatterZone.Corners,
                     )
                     .verticalScroll(rememberScrollState())
-                    .padding(innerPadding)
-                    .padding(horizontal = spacing.md, vertical = spacing.xs),
-                verticalArrangement = Arrangement.spacedBy(spacing.md),
+                    .padding(innerPadding),
+                contentAlignment = Alignment.TopCenter,
             ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        TappableModifierChip(
-                            code = "ATK",
-                            direction = atkDir,
-                            onTap = {
+                if (isExpanded) {
+                    Column(
+                        modifier = Modifier
+                            .widthIn(max = 980.dp)
+                            .fillMaxWidth()
+                            .padding(horizontal = spacing.xl)
+                            .padding(top = 44.dp, bottom = spacing.lg),
+                        verticalArrangement = Arrangement.spacedBy(spacing.lg),
+                    ) {
+                        if (showCutIn) {
+                            PersonaCutInBanner(
+                                visible = true,
+                                headline = "SHOWTIME",
+                                caption = "Baton Pass Rank $batonRank active! Tap to dismiss.",
+                                portrait = { StylizedCatMascot() },
+                                onDismiss = {
+                                    feedback.trigger(PersonaFeedbackEvent.Cancel)
+                                    showCutIn = false
+                                },
+                            )
+                        }
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(spacing.xl),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Column(
+                                modifier = Modifier.weight(1.05f),
+                                verticalArrangement = Arrangement.spacedBy(spacing.md),
+                            ) {
+                                HubModifiersAndStampRow(
+                                    atkDir = atkDir,
+                                    defDir = defDir,
+                                    agiDir = agiDir,
+                                    onCycleAtk = {
+                                        feedback.trigger(PersonaFeedbackEvent.Select)
+                                        atkDir = atkDir.next()
+                                    },
+                                    onCycleDef = {
+                                        feedback.trigger(PersonaFeedbackEvent.Select)
+                                        defDir = defDir.next()
+                                    },
+                                    onCycleAgi = {
+                                        feedback.trigger(PersonaFeedbackEvent.Select)
+                                        agiDir = agiDir.next()
+                                    },
+                                )
+
+                                HubCharacterTelemetryRow(
+                                    hp = hp,
+                                    sp = sp,
+                                    batonRank = batonRank,
+                                )
+
+                                HubHintBar(
+                                    onReset = handleReset,
+                                    onToggleCutIn = { showCutIn = !showCutIn },
+                                    onBack = {
+                                        feedback.trigger(PersonaFeedbackEvent.Cancel)
+                                        onBackClick()
+                                    },
+                                    onTriggerImpact = { showImpact = true },
+                                )
+                            }
+
+                            Box(
+                                modifier = Modifier.weight(0.95f),
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                PersonaCommandMenu(
+                                    actions = InteractiveHubActions,
+                                    selectedId = selectedCommandId,
+                                    onSelect = handleCommandSelect,
+                                    layout = PersonaCommandLayout.StaggeredFan,
+                                    secondarySlashColor = Color(0xFF00E5FF),
+                                    maxItemWidth = 380.dp,
+                                )
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.height(spacing.md))
+                    }
+                } else {
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = spacing.md, vertical = spacing.xs),
+                        verticalArrangement = Arrangement.spacedBy(spacing.md),
+                    ) {
+                        HubModifiersAndStampRow(
+                            atkDir = atkDir,
+                            defDir = defDir,
+                            agiDir = agiDir,
+                            onCycleAtk = {
                                 feedback.trigger(PersonaFeedbackEvent.Select)
                                 atkDir = atkDir.next()
                             },
-                        )
-                        TappableModifierChip(
-                            code = "DEF",
-                            direction = defDir,
-                            onTap = {
+                            onCycleDef = {
                                 feedback.trigger(PersonaFeedbackEvent.Select)
                                 defDir = defDir.next()
                             },
-                        )
-                        TappableModifierChip(
-                            code = "AGI",
-                            direction = agiDir,
-                            onTap = {
+                            onCycleAgi = {
                                 feedback.trigger(PersonaFeedbackEvent.Select)
                                 agiDir = agiDir.next()
                             },
                         )
-                    }
-                    PersonaStampBadge(
-                        text = "LEADER",
-                        stampColor = colors.accentPrimary,
-                    )
-                }
 
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(spacing.sm),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    PersonaSteppedStatCard(
-                        title = "Ren",
-                        levelTag = "LV 98",
-                        subtitle = "NEXT 11417",
-                        rows = InteractiveHubStats,
-                        modifier = Modifier.weight(1f),
-                        footer = {
-                            PersonaDualTelemetryStrip(
-                                primaryLabel = "HP",
-                                primaryCurrent = hp,
-                                primaryMax = 593,
-                                secondaryLabel = "SP",
-                                secondaryCurrent = sp,
-                                secondaryMax = 359,
-                                showMaximum = false,
+                        HubCharacterTelemetryRow(
+                            hp = hp,
+                            sp = sp,
+                            batonRank = batonRank,
+                        )
+
+                        if (showCutIn) {
+                            PersonaCutInBanner(
+                                visible = true,
+                                headline = "SHOWTIME",
+                                caption = "Baton Pass Rank $batonRank active! Tap to dismiss.",
+                                portrait = { StylizedCatMascot() },
+                                onDismiss = {
+                                    feedback.trigger(PersonaFeedbackEvent.Cancel)
+                                    showCutIn = false
+                                },
                             )
-                        },
-                    )
-
-                    PersonaStarburstBadge(
-                        topLabel = "BATON",
-                        value = "$batonRank",
-                        bottomLabel = if (batonRank >= 3) "MAX" else "RANK",
-                        size = 94.dp,
-                    )
-                }
-
-                if (showCutIn) {
-                    PersonaCutInBanner(
-                        visible = true,
-                        headline = "SHOWTIME",
-                        caption = "Baton Pass Rank $batonRank active! Tap to dismiss.",
-                        portrait = { StylizedCatMascot() },
-                        onDismiss = {
-                            feedback.trigger(PersonaFeedbackEvent.Cancel)
-                            showCutIn = false
-                        },
-                    )
-                }
-
-                PersonaCommandMenu(
-                    actions = InteractiveHubActions,
-                    selectedId = selectedCommandId,
-                    onSelect = { action ->
-                        selectedCommandId = action.id
-                        when (action.id) {
-                            "persona" -> {
-                                feedback.trigger(PersonaFeedbackEvent.Confirm)
-                                sp = (sp - 8).coerceAtLeast(0)
-                                notify("Cast Eigaon! SP is now $sp", PersonaSnackbarTone.Info)
-                            }
-
-                            "baton" -> {
-                                batonRank = (batonRank % 3) + 1
-                                showCutIn = true
-                            }
-
-                            "item" -> {
-                                feedback.trigger(PersonaFeedbackEvent.Confirm)
-                                hp = (hp + 45).coerceAtMost(593)
-                                notify("Used Bead! HP restored to $hp", PersonaSnackbarTone.Positive)
-                            }
-
-                            "guard" -> {
-                                feedback.trigger(PersonaFeedbackEvent.Select)
-                                sp = (sp + 15).coerceAtMost(359)
-                                notify("Guarding! Recovered SP to $sp", PersonaSnackbarTone.Info)
-                            }
-
-                            "attack" -> {
-                                showImpact = true
-                            }
                         }
-                    },
-                    layout = PersonaCommandLayout.StaggeredFan,
-                    secondarySlashColor = Color(0xFF00E5FF),
-                )
 
-                PersonaActionHintBar {
-                    PersonaKeycapPrompt(
-                        keycap = "L1",
-                        label = "Reset",
-                        onClick = {
-                            feedback.trigger(PersonaFeedbackEvent.Select)
-                            hp = 418
-                            sp = 240
-                            batonRank = 3
-                            showCutIn = false
-                            notify("HUD stats reset", PersonaSnackbarTone.Info)
-                        },
-                    )
-                    PersonaKeycapPrompt(
-                        keycap = "R1",
-                        label = "Cut-In",
-                        onClick = { showCutIn = !showCutIn },
-                    )
-                    PersonaKeycapPrompt(
-                        keycap = "○",
-                        label = "Back",
-                        onClick = {
-                            feedback.trigger(PersonaFeedbackEvent.Cancel)
-                            onBackClick()
-                        },
-                    )
-                    PersonaKeycapPrompt(
-                        keycap = "✕",
-                        label = "1 MORE!",
-                        onClick = { showImpact = true },
-                    )
+                        PersonaCommandMenu(
+                            actions = InteractiveHubActions,
+                            selectedId = selectedCommandId,
+                            onSelect = handleCommandSelect,
+                            layout = PersonaCommandLayout.StaggeredFan,
+                            secondarySlashColor = Color(0xFF00E5FF),
+                        )
+
+                        HubHintBar(
+                            onReset = handleReset,
+                            onToggleCutIn = { showCutIn = !showCutIn },
+                            onBack = {
+                                feedback.trigger(PersonaFeedbackEvent.Cancel)
+                                onBackClick()
+                            },
+                            onTriggerImpact = { showImpact = true },
+                        )
+
+                        Spacer(modifier = Modifier.height(spacing.md))
+                    }
                 }
-
-                Spacer(modifier = Modifier.height(spacing.md))
             }
         }
 
@@ -380,6 +420,89 @@ public fun PersonaP5InteractiveHubScreen(
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun HubModifiersAndStampRow(
+    atkDir: PersonaModifierDirection,
+    defDir: PersonaModifierDirection,
+    agiDir: PersonaModifierDirection,
+    onCycleAtk: () -> Unit,
+    onCycleDef: () -> Unit,
+    onCycleAgi: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            TappableModifierChip(code = "ATK", direction = atkDir, onTap = onCycleAtk)
+            TappableModifierChip(code = "DEF", direction = defDir, onTap = onCycleDef)
+            TappableModifierChip(code = "AGI", direction = agiDir, onTap = onCycleAgi)
+        }
+        PersonaStampBadge(
+            text = "LEADER",
+            stampColor = PersonaTheme.colors.accentPrimary,
+        )
+    }
+}
+
+@Composable
+private fun HubCharacterTelemetryRow(
+    hp: Int,
+    sp: Int,
+    batonRank: Int,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(PersonaTheme.spacing.sm),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        PersonaSteppedStatCard(
+            title = "Ren",
+            levelTag = "LV 98",
+            subtitle = "NEXT 11417",
+            rows = InteractiveHubStats,
+            modifier = Modifier.weight(1f),
+            footer = {
+                PersonaDualTelemetryStrip(
+                    primaryLabel = "HP",
+                    primaryCurrent = hp,
+                    primaryMax = 593,
+                    secondaryLabel = "SP",
+                    secondaryCurrent = sp,
+                    secondaryMax = 359,
+                    showMaximum = false,
+                )
+            },
+        )
+
+        PersonaStarburstBadge(
+            topLabel = "BATON",
+            value = "$batonRank",
+            bottomLabel = if (batonRank >= 3) "MAX" else "RANK",
+            size = 94.dp,
+        )
+    }
+}
+
+@Composable
+private fun HubHintBar(
+    onReset: () -> Unit,
+    onToggleCutIn: () -> Unit,
+    onBack: () -> Unit,
+    onTriggerImpact: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    PersonaActionHintBar(modifier = modifier) {
+        PersonaKeycapPrompt(keycap = "L1", label = "Reset", onClick = onReset)
+        PersonaKeycapPrompt(keycap = "R1", label = "Cut-In", onClick = onToggleCutIn)
+        PersonaKeycapPrompt(keycap = "○", label = "Back", onClick = onBack)
+        PersonaKeycapPrompt(keycap = "✕", label = "1 MORE!", onClick = onTriggerImpact)
     }
 }
 

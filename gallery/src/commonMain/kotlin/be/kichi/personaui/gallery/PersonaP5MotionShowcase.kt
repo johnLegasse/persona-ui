@@ -105,12 +105,12 @@ public fun PersonaP5MotionShowcase(
                     )
                 },
             ) { innerPadding ->
-                Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(innerPadding)
-                        .padding(horizontal = spacing.md, vertical = spacing.sm),
-                    verticalArrangement = Arrangement.spacedBy(spacing.md),
+                CenteredGalleryScrollColumn(
+                    innerPadding = innerPadding,
+                    maxWidth = 680.dp,
+                    horizontalPadding = spacing.md,
+                    verticalPadding = spacing.sm,
+                    verticalSpacing = spacing.md,
                 ) {
                     PersonaSectionRibbon(title = "Screen Wipes")
 

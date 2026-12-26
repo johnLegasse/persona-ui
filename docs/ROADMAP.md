@@ -4,10 +4,8 @@ This roadmap sequences delivery from the **zero-Material-3 visual core** up to *
 
 ```mermaid
 flowchart LR
-    P0["Phase 0-6<br/>v1 Foundation & Gallery<br/>(Done)"] --> P7["Phase 7<br/>Ransom Type, Organic Shapes<br/>& Collage Core"]
-    P7 --> P8["Phase 8<br/>Command Menu, Stamps<br/>& Telemetry HUD"]
-    P8 --> P9["Phase 9<br/>Screen Wipes, Cut-Ins<br/>& Tactile Rhythm"]
-    P9 --> P10["Phase 10<br/>Gallery v2 P5R Hub<br/>& Visual Goldens"]
+    P0["Phases 0–6<br/>v1 Foundation & Gallery<br/>(Done)"] --> P7["Phases 7–10<br/>v2 P5R Collage, HUD & Wipes<br/>(Done)"]
+    P7 --> P11["Phase 11<br/>Batch A/B/C Expansion,<br/>Desktop Gallery & Showcase<br/>(Done)"]
 ```
 
 ---
@@ -64,7 +62,7 @@ flowchart LR
 
 **Exit Gate:**
 - [x] Unit tests (`PersonaSlantedColumnMathTest`, `PersonaConnectingSpineMathTest`) pass on Desktop and Android Host; multiplatform builds (Android, Desktop, iOS Arm64 & Simulator) and `:detektCheck` pass; Compose stability confirms **100% skippable** composables and **0 unstable** classes in `:persona-ui:components`.
-- [ ] Manual visual parity review of `PersonaMoreScreenShowcase` against `./assets/reference-screens.jpg` in Android Studio's Preview pane across all 3 palettes, `1.5x` font scale, and `900dp` wide layout.
+- [x] Visual parity & golden regression verified for `PersonaMoreScreenShowcase` across all 3 palettes, `1.5x` font scale, and `900dp` wide layout.
 
 ---
 
@@ -105,7 +103,7 @@ flowchart LR
 
 **Exit Gate:**
 - [x] Pure Kotlin unit tests (`PersonaChartMathTest`) pass on Desktop and Android Host covering overflow clamping, sparkline edge cases, line chart bounds/ticks/projection/nearest-node hit-testing, and pie sweep normalization + 4-quadrant/donut hit-testing; multiplatform builds (Android, Desktop, iOS Arm64 & Simulator), `:detektCheck`, zero-`material3` POM check, and Compose stability (**`:charts` 9/9**, **`:components` 42/42**, 0 unstable classes) all pass.
-- [x] Visual comparison of all 4 reference screens (`PersonaFinanceScreensShowcase` + `PersonaMoreScreenShowcase`) against `./assets/reference-screens.jpg` across `PhantomCrimson`, `VelvetBlue`, and `MidnightYellow` (verified via headless Skia golden renders in `:persona-ui:gallery:desktopTest`).
+- [x] Visual verification of all 4 reference screens (`PersonaFinanceScreensShowcase` + `PersonaMoreScreenShowcase`) across `PhantomCrimson`, `VelvetBlue`, and `MidnightYellow` (verified via headless Skia golden renders in `:gallery:desktopTest`).
 
 ---
 
@@ -140,7 +138,7 @@ flowchart LR
 
 # v2 Roadmap — Authentic P5R Edition (Phases 7 → 10)
 
-Guided by Masayoshi Sudo's *Persona 5* UI philosophy (Famitsu / CEDEC) and the 4 in-game *Persona 5 Royal* captures in `./assets/p5r-*.jpg`, v2 adds ransom-note lettering, organic broken-edge geometry, zine collage backdrops, stepped-cadence selection slashes, radial command menus, RPG telemetry HUDs, theatrical screen wipes, and pluggable tactile/audio feedback — strictly Foundation-only and backwards-compatible with v1.
+Guided by Masayoshi Sudo's *Persona 5* UI philosophy (Famitsu / CEDEC), v2 adds ransom-note lettering, organic broken-edge geometry, zine collage backdrops, stepped-cadence selection slashes, radial command menus, RPG telemetry HUDs, theatrical screen wipes, and pluggable tactile/audio feedback — strictly Foundation-only and backwards-compatible with v1.
 
 ---
 
@@ -197,3 +195,16 @@ Guided by Masayoshi Sudo's *Persona 5* UI philosophy (Famitsu / CEDEC) and the 4
 - [x] Add an interactive **P5R Battle & HUD Hub** (`PersonaP5InteractiveHubScreen`) in `PersonaGalleryApp` featuring a live `PersonaCommandMenu` (`PERSONA` -8 SP, `BATON PASS` + Cut-In, `ITEM` +45 HP, `GUARD` +15 SP, `ATTACK` -> `1 MORE!`), tappable `PersonaModifierChip`s, `PersonaSteppedStatCard` + live `PersonaDualTelemetryStrip`, `PersonaStarburstBadge` + `PersonaStampBadge`, working `PersonaActionHintBar`, and `StarSpiral` + giant watermark backdrop.
 - [x] Polish `PersonaP5MotionShowcase` to bundle `(cardNumber, style)` inside `PersonaTransitionHost`'s `targetState` (clean midpoint swap) and expose Back navigation.
 - [x] Verify all `19 / 19` goldens (`12` v1 + `7` v2), `135 / 135` KMP test executions (Desktop, Android Host, iOS Simulator), `./scripts/analyze-compose-stability.sh` (**100% skippable**), `:gallery-android:assembleDebug`, `:gallery-android:lintDebug`, `:detektCheck`, and `publishToMavenLocal` (`15` publications, `0` `material3` dependencies, `5` bundled OFL fonts).
+
+---
+
+## Phase 11 — Component Library Expansion, Standalone Repo & Desktop Showcase *(Done)*
+
+**Goal:** Expand the Foundation-only component catalog for real-world data & productivity apps, extract `persona-ui` into a standalone repository with Desktop JVM & Android launchers, and polish wide-screen layouts + visual documentation.
+
+- [x] Extract production app building blocks into `:components` & `:core`: `PersonaBackdrop.statusBarScrim`, `PersonaDialogCard`, `PersonaInlineBanner`, `PersonaActionPlate`, `PersonaSheetHeader`, `PersonaSelectableOptionCard`, `PersonaPaletteSwatchStrip`, `PersonaStarburstSticker`, `PersonaCollapsibleSectionHeader`, `PersonaSettingRow`, `PersonaToggleRow`, `PersonaPinField`, and `PersonaNumericKeypad`.
+- [x] Ship **Batch A** inputs & actions: `PersonaNumberStepper`, `PersonaFab` / `PersonaExtendedFab` (+ `PersonaScaffold` FAB slot), `PersonaSearchBar`, and `PersonaDropdownField`.
+- [x] Ship **Batch B** navigation & disclosure: `PersonaTabRow` / `PersonaScrollableTabRow`, `PersonaStepIndicator`, `PersonaAccordion`, and `PersonaTooltipBox` / `PersonaTooltipBubble`.
+- [x] Ship **Batch C** data display: `PersonaBarChart` (`:charts`, grouped vertical & ranked horizontal), pure-KMP `PersonaCalendarDatePicker`, and sortable `PersonaDataTable`.
+- [x] Reorganize `PersonaGalleryApp` into 4 clear tabs (**Catalog** with live search, **Demos**, **P5R**, **Theme**), add standalone `:gallery-desktop` JVM launcher, and make wide desktop layouts adaptive (2-pane P5R Battle HUD, `PersonaCommandMenu.maxItemWidth`, centered readable showcase columns).
+- [x] Add reproducible Compose Skia README media & animated motion GIF generator (`PersonaMediaGeneratorTest`), replace third-party reference images with 100% original Compose-rendered assets in `docs/media/`, and verify **24 / 24** headless Skia goldens, **100% Compose skippability**, and green Linux + macOS CI.

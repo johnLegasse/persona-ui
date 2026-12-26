@@ -1,5 +1,6 @@
 package be.kichi.personaui.gallery.desktop
 
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -13,6 +14,11 @@ import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
 import be.kichi.personaui.gallery.PersonaGalleryApp
 import be.kichi.personaui.gallery.rememberPersonaGalleryAppState
+import java.awt.Color
+import java.awt.Dimension
+
+private val ObsidianBackdropAwt = Color(0x0D, 0x0D, 0x0D)
+private val MinWindowDimension = Dimension(360, 560)
 
 /**
  * Standalone Compose Desktop launcher for exploring [PersonaGalleryApp] on macOS, Linux, or Windows.
@@ -22,6 +28,12 @@ import be.kichi.personaui.gallery.rememberPersonaGalleryAppState
  * `Escape` to unwind sub-screens.
  */
 public fun main() {
+    // Enable Skiko synchronous live resize (macOS Metal CATransaction / Windows Direct3D) before
+    // SkikoProperties initializes, eliminating trailing white borders and resize jump.
+    System.setProperty("skiko.rendering.macos.metalSynchronousLiveResize", "true")
+    System.setProperty("skiko.rendering.windows.direct3DSynchronousLiveResize", "true")
+    System.setProperty("apple.awt.application.appearance", "NSAppearanceNameDarkAqua")
+
     application {
         val appState = rememberPersonaGalleryAppState()
         val windowState = rememberWindowState(
@@ -41,6 +53,12 @@ public fun main() {
                 }
             },
         ) {
+            LaunchedEffect(window) {
+                window.minimumSize = MinWindowDimension
+                window.background = ObsidianBackdropAwt
+                window.contentPane.background = ObsidianBackdropAwt
+            }
+
             PersonaGalleryApp(state = appState)
         }
     }

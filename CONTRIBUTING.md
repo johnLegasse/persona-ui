@@ -15,7 +15,7 @@ Thank you for your interest in **Persona UI**!
 # 1. Static analysis (Detekt + Compose rules)
 ./gradlew :detektCheck
 
-# 2. All unit tests + 23 headless Skia visual regression goldens
+# 2. All unit tests + 24 headless Skia visual regression goldens
 ./gradlew :core:desktopTest :core:testAndroidHostTest \
           :components:desktopTest :components:testAndroidHostTest \
           :charts:desktopTest :charts:testAndroidHostTest \
@@ -40,6 +40,14 @@ When making intentional visual changes, re-record only the affected golden and i
 
 ```bash
 ./gradlew :gallery:desktopTest -Dpersona.recordGoldens=true --tests "*<test pattern>*"
+```
+
+## Regenerating README Media & Motion GIF
+
+All showcase PNGs and `docs/media/persona-motion.gif` are generated deterministically from headless Compose Skia:
+
+```bash
+./gradlew :gallery:desktopTest -Dpersona.generateMedia=true --tests "*PersonaMediaGeneratorTest*"
 ```
 
 ## License

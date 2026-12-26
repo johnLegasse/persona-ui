@@ -9,11 +9,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.input.rememberTextFieldState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
@@ -205,13 +202,12 @@ public fun PersonaGalleryCatalogTab(
         filterCatalogSections(allSections, query)
     }
 
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(innerPadding)
-            .padding(horizontal = spacing.md),
-        verticalArrangement = Arrangement.spacedBy(spacing.md),
+    CenteredGalleryScrollColumn(
+        modifier = modifier,
+        innerPadding = innerPadding,
+        maxWidth = 720.dp,
+        horizontalPadding = spacing.md,
+        verticalSpacing = spacing.md,
     ) {
         PersonaHeroHeader(
             title = "Catalog",
@@ -310,13 +306,11 @@ internal fun PersonaGalleryP5LabTab(
     var showQuickCutIn by remember { mutableStateOf(false) }
 
     Box(modifier = modifier.fillMaxSize()) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(innerPadding)
-                .padding(horizontal = spacing.md),
-            verticalArrangement = Arrangement.spacedBy(spacing.md),
+        CenteredGalleryScrollColumn(
+            innerPadding = innerPadding,
+            maxWidth = 720.dp,
+            horizontalPadding = spacing.md,
+            verticalSpacing = spacing.md,
         ) {
             PersonaHeroHeader(
                 title = "P5R Lab",

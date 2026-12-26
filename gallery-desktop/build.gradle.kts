@@ -19,5 +19,10 @@ dependencies {
 compose.desktop {
     application {
         mainClass = "be.kichi.personaui.gallery.desktop.PersonaGalleryDesktopMainKt"
+        jvmArgs += listOf(
+            "-Dskiko.rendering.macos.metalSynchronousLiveResize=true",
+            "-Dskiko.rendering.windows.direct3DSynchronousLiveResize=true",
+            "-Dapple.awt.application.appearance=NSAppearanceNameDarkAqua",
+        )
     }
 }

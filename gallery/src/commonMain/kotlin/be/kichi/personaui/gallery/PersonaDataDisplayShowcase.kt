@@ -1,22 +1,21 @@
 package be.kichi.personaui.gallery
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import be.kichi.personaui.charts.bar.PersonaBarChart
@@ -257,13 +256,12 @@ public fun PersonaDataDisplayShowcase(
                 )
             },
         ) { innerPadding ->
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
-                    .padding(innerPadding)
-                    .padding(horizontal = spacing.md, vertical = spacing.sm),
-                verticalArrangement = Arrangement.spacedBy(spacing.md),
+            CenteredGalleryScrollColumn(
+                innerPadding = innerPadding,
+                maxWidth = 680.dp,
+                horizontalPadding = spacing.md,
+                verticalPadding = spacing.sm,
+                verticalSpacing = spacing.md,
             ) {
                 PersonaSectionRibbon(
                     title = "Grouped Bar Chart",
@@ -360,30 +358,38 @@ public fun PersonaDataDisplayShowcase(
                     )
                 }
 
-                PersonaCalendarDatePicker(
-                    displayedMonth = displayedMonth,
-                    onMonthChange = { next ->
-                        displayedMonth = next
-                        feedback.trigger(PersonaFeedbackEvent.Select)
-                    },
-                    selectedDate = selectedDate,
-                    rangeEnd = rangeEndDate,
-                    today = CalendarTodayDate,
-                    highlightedDates = CalendarDeadlineDates,
-                    style = calendarStyle,
-                    onSelectDate = { picked ->
-                        if (rangeEndDate != null) {
-                            if (picked > selectedDate) {
-                                rangeEndDate = picked
+                Box(
+                    modifier = Modifier.fillMaxWidth(),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    PersonaCalendarDatePicker(
+                        displayedMonth = displayedMonth,
+                        onMonthChange = { next ->
+                            displayedMonth = next
+                            feedback.trigger(PersonaFeedbackEvent.Select)
+                        },
+                        selectedDate = selectedDate,
+                        rangeEnd = rangeEndDate,
+                        today = CalendarTodayDate,
+                        highlightedDates = CalendarDeadlineDates,
+                        style = calendarStyle,
+                        modifier = Modifier
+                            .widthIn(max = 440.dp)
+                            .fillMaxWidth(),
+                        onSelectDate = { picked ->
+                            if (rangeEndDate != null) {
+                                if (picked > selectedDate) {
+                                    rangeEndDate = picked
+                                } else {
+                                    selectedDate = picked
+                                }
                             } else {
                                 selectedDate = picked
                             }
-                        } else {
-                            selectedDate = picked
-                        }
-                        feedback.trigger(PersonaFeedbackEvent.Confirm)
-                    },
-                )
+                            feedback.trigger(PersonaFeedbackEvent.Confirm)
+                        },
+                    )
+                }
 
                 PersonaSectionRibbon(
                     title = "Sortable Data Table",

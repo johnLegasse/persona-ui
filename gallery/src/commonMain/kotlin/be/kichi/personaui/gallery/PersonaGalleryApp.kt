@@ -13,8 +13,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
@@ -735,12 +733,11 @@ private fun InteractiveFinancesContent(
     val colors = PersonaTheme.colors
     val spacing = PersonaTheme.spacing
 
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = spacing.md),
-        verticalArrangement = Arrangement.spacedBy(spacing.sm),
+    CenteredGalleryScrollColumn(
+        modifier = modifier,
+        maxWidth = 740.dp,
+        horizontalPadding = spacing.md,
+        verticalSpacing = spacing.sm,
     ) {
         PersonaHeroHeader(
             title = "My Finances",
@@ -876,12 +873,12 @@ private fun InteractiveSpendingContent(
         else -> "You spent 34% more on dining this month!"
     }
 
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = spacing.md, vertical = spacing.xs),
-        verticalArrangement = Arrangement.spacedBy(spacing.md),
+    CenteredGalleryScrollColumn(
+        modifier = modifier,
+        maxWidth = 740.dp,
+        horizontalPadding = spacing.md,
+        verticalPadding = spacing.xs,
+        verticalSpacing = spacing.md,
     ) {
         PersonaSegmentedControl(
             options = GalleryRangeOptions,
@@ -960,12 +957,12 @@ private fun InteractiveBudgetContent(
     val ratio = spent / monthlyBudget.coerceAtLeast(1).toFloat()
     val pct = (ratio * 100f).roundToInt()
 
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = spacing.md, vertical = spacing.xs),
-        verticalArrangement = Arrangement.spacedBy(spacing.md),
+    CenteredGalleryScrollColumn(
+        modifier = modifier,
+        maxWidth = 740.dp,
+        horizontalPadding = spacing.md,
+        verticalPadding = spacing.xs,
+        verticalSpacing = spacing.md,
     ) {
         PersonaAccentHeroCard(
             label = "Monthly Budget",
@@ -1091,11 +1088,11 @@ private fun ReferenceMoreContent(
     modifier: Modifier = Modifier,
 ) {
     val tiles = remember { referenceMoreTiles() }
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(horizontal = PersonaTheme.spacing.md),
+    CenteredGalleryScrollColumn(
+        modifier = modifier,
+        maxWidth = 740.dp,
+        horizontalPadding = PersonaTheme.spacing.md,
+        verticalSpacing = 0.dp,
     ) {
         PersonaHeroHeader(
             title = "More",
@@ -1187,13 +1184,13 @@ private fun InlineThemeLabTab(
     val spacing = PersonaTheme.spacing
     val feedback = PersonaTheme.feedback
 
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(innerPadding)
-            .padding(horizontal = spacing.lg, vertical = spacing.sm),
-        verticalArrangement = Arrangement.spacedBy(spacing.md),
+    CenteredGalleryScrollColumn(
+        modifier = modifier,
+        innerPadding = innerPadding,
+        maxWidth = 680.dp,
+        horizontalPadding = spacing.lg,
+        verticalPadding = spacing.sm,
+        verticalSpacing = spacing.md,
     ) {
         PersonaSectionRibbon(title = "Built-In Palettes")
 
