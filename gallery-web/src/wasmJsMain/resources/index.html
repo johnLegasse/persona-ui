@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Persona UI — Interactive Compose Multiplatform Gallery</title>
+    <meta name="description" content="Foundation-first Compose Multiplatform UI design system & tech showcase running live in WebAssembly (WasmJs) — zero Material 3, custom charts, 3 palettes." />
+    <meta property="og:title" content="Persona UI — Live Interactive Gallery" />
+    <meta property="og:description" content="Explore Persona UI live in your browser via Compose Multiplatform WasmJs: 3 palettes, physical screen wipes, custom charts, and P5R Battle HUD." />
+    <meta property="og:image" content="https://raw.githubusercontent.com/johnLegasse/persona-ui/main/docs/media/hero-banner.png" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230D0D0D'/%3E%3Cpolygon points='10,16 58,8 52,50 6,56' fill='%23E60012' stroke='%23F7F7F5' stroke-width='4'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial Black,sans-serif' font-weight='900' font-size='28' fill='%23F7F7F5'%3EP%3C/text%3E%3C/svg%3E" />
+    <link rel="preload" href="./composeResources/be.kichi.personaui.core.resources/font/archivo_black_regular.ttf" as="fetch" crossorigin />
+    <link rel="preload" href="./composeResources/be.kichi.personaui.core.resources/font/barlow_semi_condensed_medium.ttf" as="fetch" crossorigin />
+    <link rel="preload" href="./composeResources/be.kichi.personaui.core.resources/font/barlow_semi_condensed_semibold.ttf" as="fetch" crossorigin />
+    <link rel="preload" href="./composeResources/be.kichi.personaui.core.resources/font/barlow_semi_condensed_bold.ttf" as="fetch" crossorigin />
+    <link rel="preload" href="./composeResources/be.kichi.personaui.core.resources/font/barlow_semi_condensed_extrabold.ttf" as="fetch" crossorigin />
+    <style>
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #0D0D0D;
+            color: #F7F7F5;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        #persona-root {
+            width: 100%;
+            height: 100%;
+            position: fixed;
+            inset: 0;
+        }
+        #persona-loader {
+            position: fixed;
+            inset: 0;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            background:
+                radial-gradient(circle at 20% 25%, rgba(230, 0, 18, 0.22), transparent 55%),
+                #0D0D0D;
+            text-align: center;
+            padding: 24px;
+            box-sizing: border-box;
+        }
+        .persona-ribbon {
+            background: #F7F7F5;
+            color: #0D0D0D;
+            font-weight: 900;
+            font-size: 28px;
+            letter-spacing: 2px;
+            padding: 10px 24px;
+            border: 3px solid #0D0D0D;
+            box-shadow: 6px 6px 0 #E60012;
+            transform: skewX(-10deg) rotate(-2deg);
+        }
+        .persona-sub {
+            background: #E60012;
+            color: #FFFFFF;
+            font-weight: 800;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            padding: 5px 14px;
+            border: 2px solid #F7F7F5;
+            transform: skewX(-10deg);
+        }
+        .persona-bar-track {
+            width: 240px;
+            height: 10px;
+            border: 2px solid #F7F7F5;
+            background: #1A1A1A;
+            transform: skewX(-14deg);
+            overflow: hidden;
+        }
+        .persona-bar-fill {
+            width: 45%;
+            height: 100%;
+            background: #FFD500;
+            animation: persona-slide 1.1s infinite ease-in-out;
+        }
+        @keyframes persona-slide {
+            0% { transform: translateX(-110%); }
+            100% { transform: translateX(250%); }
+        }
+        .persona-note {
+            max-width: 420px;
+            font-size: 13px;
+            color: #B3B3B3;
+            line-height: 1.5;
+        }
+        .persona-error {
+            display: none;
+            max-width: 460px;
+            background: #1A1A1A;
+            border: 2px solid #E60012;
+            padding: 16px 20px;
+            font-size: 13px;
+            line-height: 1.55;
+            color: #F7F7F5;
+        }
+    </style>
+</head>
+<body>
+    <div id="persona-root"></div>
+    <div id="persona-loader">
+        <div class="persona-ribbon">PERSONA UI</div>
+        <div class="persona-sub">LOADING COMPOSE WASM + SKIA</div>
+        <div class="persona-bar-track" id="persona-bar">
+            <div class="persona-bar-fill"></div>
+        </div>
+        <div class="persona-note" id="persona-note">
+            Initializing WebAssembly GC &amp; CanvasKit graphics...
+        </div>
+        <div class="persona-error" id="persona-error">
+            <strong>WebAssembly GC is required to run this Compose Multiplatform demo.</strong><br />
+            Please open this page in Chrome 119+, Edge 119+, Firefox 120+, or Safari 18.2+ — or run the Desktop JVM gallery locally with <code>./gradlew :gallery-desktop:run</code>.
+        </div>
+    </div>
+
+    <script>
+        // Detect WasmGC support early so older browsers get a clear fallback instead of a silent crash.
+        (function () {
+            var supportsWasmGc = false;
+            try {
+                // Minimal WasmGC module declaring an empty struct type: (module (type (struct)))
+                var bytes = new Uint8Array([
+                    0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00,
+                    0x01, 0x05, 0x01, 0x5f, 0x00, 0x01, 0x7f
+                ]);
+                supportsWasmGc = typeof WebAssembly === "object" && WebAssembly.validate(bytes);
+            } catch (e) {
+                supportsWasmGc = false;
+            }
+            if (!supportsWasmGc) {
+                var bar = document.getElementById("persona-bar");
+                var note = document.getElementById("persona-note");
+                var err = document.getElementById("persona-error");
+                if (bar) bar.style.display = "none";
+                if (note) note.style.display = "none";
+                if (err) err.style.display = "block";
+            }
+        })();
+    </script>
+    <script type="application/javascript" src="persona-gallery.js"></script>
+</body>
+</html>

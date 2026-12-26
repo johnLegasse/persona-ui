@@ -15,7 +15,8 @@ pluginManagement {
 }
 
 dependencyResolutionManagement {
-    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    // Kotlin/WasmJs registers Node.js, Yarn, and Binaryen Ivy repositories on the project.
+    repositoriesMode.set(RepositoriesMode.PREFER_PROJECT)
     repositories {
         google()
         mavenCentral()
@@ -35,4 +36,5 @@ include(
     ":gallery",
     ":gallery-android",
     ":gallery-desktop",
+    ":gallery-web",
 )

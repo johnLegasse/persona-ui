@@ -5,6 +5,7 @@ import org.gradle.api.publish.PublishingExtension
 import org.gradle.api.publish.maven.MavenPublication
 import org.gradle.api.tasks.testing.Test
 import org.jetbrains.kotlin.compose.compiler.gradle.ComposeCompilerGradlePluginExtension
+import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 
 plugins {
@@ -118,9 +119,6 @@ subprojects {
         extensions.configure<KotlinMultiplatformExtension> {
             jvmToolchain(personaJavaVersion)
             explicitApi()
-            jvm("desktop")
-            iosArm64()
-            iosSimulatorArm64()
         }
 
         tasks.withType<Test>().configureEach {
@@ -130,6 +128,14 @@ subprojects {
 
     pluginManager.withPlugin("com.android.kotlin.multiplatform.library") {
         extensions.configure<KotlinMultiplatformExtension> {
+            jvm("desktop")
+            iosArm64()
+            iosSimulatorArm64()
+            @OptIn(ExperimentalWasmDsl::class)
+            wasmJs {
+                browser()
+            }
+
             targets.withType<KotlinMultiplatformAndroidLibraryTarget>().configureEach {
                 compileSdk {
                     version = release(personaCompileSdkMajor) {

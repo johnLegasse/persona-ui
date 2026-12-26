@@ -1,7 +1,7 @@
 # Persona UI — Architecture & Design Overview
 
 > [!NOTE]
-> **Status:** Complete Foundation-only Compose Multiplatform showcase (**Android**, **Desktop JVM**, **iOS**) covering v1 Reference Screens, v2 Authentic P5R Collage/Command/Wipe Engine, expanded app & data-display components (Batch A/B/C), interactive Android & Desktop galleries, and **24 headless Skia visual regression goldens**.
+> **Status:** Complete Foundation-only Compose Multiplatform showcase (**Android**, **Desktop JVM**, **iOS**, **Web WasmJs**) covering v1 Reference Screens, v2 Authentic P5R Collage/Command/Wipe Engine, expanded app & data-display components (Batch A/B/C), interactive Android, Desktop & Web galleries, and **24 headless Skia visual regression goldens**.
 
 ![Persona UI Hero Banner](./media/hero-banner.png)
 
@@ -62,6 +62,7 @@ flowchart TD
     Gallery[":gallery<br/>Shared KMP PersonaGalleryApp + 24 Skia Goldens"]
     GalleryAndroid[":gallery-android<br/>Android Launcher APK"]
     GalleryDesktop[":gallery-desktop<br/>Desktop JVM Launcher"]
+    GalleryWeb[":gallery-web<br/>Web (WasmJs) GitHub Pages Demo"]
 
     Components --> Core
     Charts --> Core
@@ -69,6 +70,7 @@ flowchart TD
     Gallery --> Charts
     GalleryAndroid --> Gallery
     GalleryDesktop --> Gallery
+    GalleryWeb --> Gallery
 ```
 
 ### Module Breakdown
@@ -78,3 +80,4 @@ flowchart TD
 - **`:gallery`** — Shared KMP interactive `PersonaGalleryApp`, reference screens, 24 automated headless Skia visual regression goldens, and the reproducible `docs/media/` PNG & animated GIF generator.
 - **`:gallery-android`** — Standalone runnable Android launcher APK (`com.example.personaui.gallery`).
 - **`:gallery-desktop`** — Standalone runnable Compose Desktop JVM gallery (`./gradlew :gallery-desktop:run`).
+- **`:gallery-web`** — Standalone Compose for Web (WasmJs) interactive gallery published via GitHub Pages.

@@ -22,6 +22,7 @@ kotlin {
         }
         desktopMain.get().dependsOn(nonAndroidMain)
         iosMain.get().dependsOn(nonAndroidMain)
+        wasmJsMain.get().dependsOn(nonAndroidMain)
 
         commonMain.dependencies {
             api(libs.kotlinx.collections)

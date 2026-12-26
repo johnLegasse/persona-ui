@@ -31,8 +31,8 @@ jobs:
             --stacktrace
           ./gradlew :gallery:desktopTest --tests "*PersonaGalleryAppStateTest*" --stacktrace
 
-      - name: Build Gallery Android APK & Desktop Launcher
-        run: ./gradlew :gallery-android:assembleDebug :gallery-desktop:compileKotlin --stacktrace
+      - name: Build Gallery Android APK, Desktop & Web (WasmJs)
+        run: ./gradlew :gallery-android:assembleDebug :gallery-desktop:compileKotlin :gallery-web:compileKotlinWasmJs --stacktrace
 
       - name: Verify 100% Compose Skippability
         run: ./scripts/analyze-compose-stability.sh
@@ -59,7 +59,7 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Run 23 Headless Skia Visual Regression Goldens
+      - name: Run 24 Headless Skia Visual Regression Goldens
         run: ./gradlew :gallery:desktopTest --stacktrace
 
       - name: Upload Visual Diffs on Failure

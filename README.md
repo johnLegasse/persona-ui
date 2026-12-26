@@ -3,8 +3,12 @@
 </p>
 
 <p align="center">
+  <a href="https://johnlegasse.github.io/persona-ui/"><img src="https://img.shields.io/badge/▶%20Try%20Live%20Interactive%20Demo-GitHub%20Pages%20(WasmJs)-E60012?style=for-the-badge" alt="Launch Live Interactive Web Demo" /></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/johnLegasse/persona-ui/actions/workflows/ci.yml"><img src="https://github.com/johnLegasse/persona-ui/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <img src="https://img.shields.io/badge/Compose%20Multiplatform-Android%20%7C%20Desktop%20JVM%20%7C%20iOS-E60012?style=flat" alt="Compose Multiplatform" />
+  <img src="https://img.shields.io/badge/Compose%20Multiplatform-Android%20%7C%20Desktop%20%7C%20iOS%20%7C%20Web-111111?style=flat" alt="Compose Multiplatform" />
   <img src="https://img.shields.io/badge/Material%203-Zero%20Dependencies-111111?style=flat" alt="Zero Material 3" />
   <img src="https://img.shields.io/badge/Compose%20Skippability-100%25-1B8A3D?style=flat" alt="100% Skippable" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MITNC--1.0-FFD500?style=flat" alt="License" /></a>
@@ -12,7 +16,7 @@
 
 # Persona UI
 
-A Foundation-first **Compose Multiplatform** UI design system and technical showcase targeting **Android**, **Desktop JVM**, and **iOS** — exploring how far pure Compose Foundation, Canvas, custom `Layout`s, and `Modifier.Node`s can push a bold comic/zine visual language with **zero Material 3** and **zero third-party charting dependencies**.
+A Foundation-first **Compose Multiplatform** UI design system and technical showcase targeting **Android**, **Desktop JVM**, **iOS**, and **Web (WasmJs)** — exploring how far pure Compose Foundation, Canvas, custom `Layout`s, and `Modifier.Node`s can push a bold comic/zine visual language with **zero Material 3** and **zero third-party charting dependencies**.
 
 Everything on this page — surfaces, slanted gutters, Ben-Day halftone screens, concentric star-spiral backdrops, ransom-note typography, custom charts, stepped selection slashes, physical screen wipes, and the animated GIF below — is rendered natively from shared Kotlin code on Skia.
 
@@ -132,6 +136,16 @@ A full 4-screen interactive finance demo (**My Finances**, **Spending**, **Budge
 
 ## Try the Interactive Gallery
 
+### Web (Live in Browser — Zero Install)
+
+Open the live Compose Multiplatform WasmJs demo on GitHub Pages: **[johnlegasse.github.io/persona-ui](https://johnlegasse.github.io/persona-ui/)** *(requires a WasmGC browser: Chrome 119+, Edge 119+, Firefox 120+, or Safari 18.2+)*.
+
+To run the web dev server locally:
+
+```bash
+./gradlew :gallery-web:wasmJsBrowserDevelopmentRun
+```
+
 ### Desktop (macOS / Linux / Windows — no Android SDK required)
 
 ```bash
@@ -195,6 +209,7 @@ If you want to experiment with the modules in another Gradle project locally, in
 | `:gallery` | Shared KMP interactive `PersonaGalleryApp` (**Catalog**, **Demos**, **P5R Lab**, **Theme Lab**), 24 headless Skia visual regression tests, and on-demand README media/GIF generator |
 | `:gallery-android` | Standalone Android launcher APK (`com.example.personaui.gallery`) |
 | `:gallery-desktop` | Standalone Compose Desktop JVM launcher (`./gradlew :gallery-desktop:run`) |
+| `:gallery-web` | Standalone Compose for Web (WasmJs) browser demo deployed to GitHub Pages |
 
 ---
 

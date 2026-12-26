@@ -27,11 +27,12 @@ Thank you for your interest in **Persona UI**!
 # 4. Compose stability audit (must stay 100% skippable)
 ./scripts/analyze-compose-stability.sh
 
-# 5. Standalone Android Gallery APK & Desktop Launcher
-./gradlew :gallery-android:assembleDebug :gallery-desktop:compileKotlin
+# 5. Standalone Android APK, Desktop & Web (WasmJs) Launchers
+./gradlew :gallery-android:assembleDebug :gallery-desktop:compileKotlin :gallery-web:wasmJsBrowserDistribution
 
-# 6. Launch Interactive Desktop Gallery locally
+# 6. Launch Interactive Desktop or Web Gallery locally
 ./gradlew :gallery-desktop:run
+./gradlew :gallery-web:wasmJsBrowserDevelopmentRun
 ```
 
 ## Updating Visual Goldens
