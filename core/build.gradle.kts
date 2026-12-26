@@ -20,8 +20,11 @@ kotlin {
         val nonAndroidMain = create("nonAndroidMain") {
             dependsOn(commonMain.get())
         }
-        desktopMain.get().dependsOn(nonAndroidMain)
-        iosMain.get().dependsOn(nonAndroidMain)
+        val desktopAndIosMain = create("desktopAndIosMain") {
+            dependsOn(nonAndroidMain)
+        }
+        desktopMain.get().dependsOn(desktopAndIosMain)
+        iosMain.get().dependsOn(desktopAndIosMain)
         wasmJsMain.get().dependsOn(nonAndroidMain)
 
         commonMain.dependencies {
